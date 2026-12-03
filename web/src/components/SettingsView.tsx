@@ -69,7 +69,6 @@ export function SettingsView() {
         </p>
       ) : null}
 
-
       <section className={sectionClass} aria-labelledby="data-heading">
         <h2 id="data-heading" className="text-xl font-bold">
           Your data

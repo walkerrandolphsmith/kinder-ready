@@ -13,8 +13,8 @@ import {
   type SaveResult,
   type SessionRecord,
   type Settings,
-  type StorageLike,
   STORAGE_KEY,
+  type StorageLike,
 } from './storage'
 
 /**

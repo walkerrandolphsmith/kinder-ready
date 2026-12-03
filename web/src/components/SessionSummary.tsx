@@ -37,9 +37,7 @@ export function SessionSummary({
       <p aria-hidden="true" className="emoji text-7xl">
         🌟
       </p>
-      <h1 className="text-4xl font-bold">
-        {cheer(correct, answered)}
-      </h1>
+      <h1 className="text-4xl font-bold">{cheer(correct, answered)}</h1>
       <p className="text-2xl" data-test="summary-score">
         <strong>{correct}</strong> correct out of {answered}
         {skipped > 0 ? ` (${skipped} skipped)` : ''}
