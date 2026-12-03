@@ -9,9 +9,10 @@ const LINKS = [
   { href: '/', label: 'Practice' },
   { href: '/progress/', label: 'Progress' },
   { href: '/settings/', label: 'Settings' },
+  { href: '/backstage/', label: 'Backstage' },
 ]
 
-/** The parent-facing pages: practice setup, progress and settings. */
+/** The parent-facing pages: practice setup, progress, settings and backstage. */
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
   return (

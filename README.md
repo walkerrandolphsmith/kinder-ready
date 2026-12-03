@@ -80,6 +80,22 @@ Everything is saved under one localStorage key, `kinder-ready`, as versioned JSO
 - **Settings page**: Export downloads a JSON file. Import reads it back on any device. Reset erases everything after a confirmation.
 - **iPad and iPhone**: a home-screen app keeps its own storage, separate from Safari, so pick one and use Export/Import to move progress between them.
 
+### Backstage
+
+**Backstage**, in the top menu, is a page for the parent or teacher. The child never sees it during practice, because the session screen has no menu. It explains the words teachers use for early reading, and it changes no data.
+
+- **Terms**: each term with a short definition and examples, such as phoneme, grapheme, consonant digraph, consonant blend and CVC word.
+- **Teaching order**: the six usual steps, from single sounds ("SATPIN") to digraphs, blends, vowel patterns and longer words. It also says what schools expect at kindergarten entry.
+- **How to judge difficulty**: the rules teachers use to decide that one sound is more advanced than another.
+- **Speech development and scoring**: the approximate ages by which most children say each sound clearly. It tells you to score whether the child knows which sound goes with the letters, not how cleanly the child says it.
+
+"In the app" notes show where the app already practices a concept, such as sight words that start with a digraph. The content is in `web/src/content/backstage.ts`.
+
+<p>
+  <img src="docs/screenshots/backstage-landscape.jpg" alt="The Backstage page with its section links and the first terms" width="49%">
+  <img src="docs/screenshots/backstage-speech-portrait.jpg" alt="The speech development table and the scoring guidance" width="35%">
+</p>
+
 ## Workspaces
 
 The root `package.json` declares two Yarn workspaces.
@@ -138,3 +154,4 @@ The repository has no `vercel.json`. Import the repository in the Vercel dashboa
 
 - Profiles for more than one child.
 - An offline service worker.
+- Audio examples in Backstage, once the letter-sound recordings are in the app.
