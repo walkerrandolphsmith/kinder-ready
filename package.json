@@ -1,0 +1,21 @@
+{
+  "name": "kinder-ready",
+  "description": "Kindergarten entrance exam practice: flash cards a parent shows on a tablet, with progress kept in localStorage",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "e2e",
+    "web"
+  ],
+  "engines": {
+    "node": "26.13.1"
+  },
+  "packageManager": "yarn@3.6.3",
+  "scripts": {
+    "build": "yarn workspace web build",
+    "start": "yarn workspace web start",
+    "lint": "yarn workspace web lint",
+    "typecheck": "yarn workspace web typecheck",
+    "test": "yarn workspace web test"
+  }
+}

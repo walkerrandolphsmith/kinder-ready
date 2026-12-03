@@ -1,0 +1,113 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Lint, typecheck, unit tests and build
+    runs-on: ubuntu-latest
+    env:
+      # The e2e job installs the Cypress binary; this job does not need it.
+      CYPRESS_INSTALL_BINARY: '0'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          # Reads engines.node (26.13.1) from the root package.json.
+          node-version-file: package.json
+
+      - name: Enable Corepack
+        # Node 25 and later do not include Corepack.
+        run: |
+          npm install -g corepack@0.36.0
+          corepack enable
+
+      - name: Cache Yarn packages
+        uses: actions/cache@v4
+        with:
+          path: .yarn/cache
+          key: yarn-${{ runner.os }}-${{ hashFiles('yarn.lock') }}
+          restore-keys: yarn-${{ runner.os }}-
+
+      - run: yarn install --immutable
+      - run: yarn workspace web lint
+      - run: yarn workspace web typecheck
+      - run: yarn workspace e2e typecheck
+      - run: yarn workspace web test
+      - run: yarn workspace web build
+
+      - name: Upload the static export
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-out
+          path: web/out
+          retention-days: 7
+
+  e2e:
+    name: Cypress e2e
+    needs: check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: package.json
+
+      - name: Enable Corepack
+        run: |
+          npm install -g corepack@0.36.0
+          corepack enable
+
+      - name: Cache Yarn packages
+        uses: actions/cache@v4
+        with:
+          path: .yarn/cache
+          key: yarn-${{ runner.os }}-${{ hashFiles('yarn.lock') }}
+          restore-keys: yarn-${{ runner.os }}-
+
+      - name: Cache the Cypress binary
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/Cypress
+          key: cypress-${{ runner.os }}-${{ hashFiles('yarn.lock') }}
+
+      - run: yarn install --immutable
+      - run: yarn workspace e2e cypress install
+
+      - name: Download the static export
+        uses: actions/download-artifact@v4
+        with:
+          name: web-out
+          path: web/out
+
+      - name: Serve the static export
+        run: |
+          yarn start > serve.log 2>&1 &
+          for i in $(seq 1 30); do
+            curl -sf http://localhost:3000/ > /dev/null && exit 0
+            sleep 1
+          done
+          cat serve.log
+          exit 1
+
+      - run: yarn workspace e2e ci:test
+
+      - name: Upload Cypress screenshots
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cypress-screenshots
+          path: e2e/src/screenshots
+          retention-days: 7
