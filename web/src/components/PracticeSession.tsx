@@ -66,7 +66,6 @@ export function PracticeSession({
         at: Date.now(),
         sessionId,
         ...(card.font ? { font: card.font } : {}),
-        ...(card.shapeForm ? { shapeForm: card.shapeForm } : {}),
       })
       const next = [...marked, { card, attemptId, result }]
       setMarked(next)

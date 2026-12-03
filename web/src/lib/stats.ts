@@ -1,6 +1,5 @@
 import { type Category, type Variant, VARIANTS } from '@/content/categories'
 import type { CardFont } from '@/content/fonts'
-import type { TriangleForm } from '@/content/shapes'
 
 import { ITEMS_BY_CATEGORY } from './items'
 import { type MasteryStatus, masteryStatus } from './mastery'
@@ -122,19 +121,6 @@ export function itemFontTallies(
     byFont.set(a.font, [...(byFont.get(a.font) ?? []), a])
   }
   return [...byFont].map(([font, list]) => ({ font, tally: tally(list) }))
-}
-
-/** Accuracy of a triangle item in each triangle form it was drawn as. */
-export function itemShapeFormTallies(
-  itemId: string,
-  attempts: readonly Attempt[],
-): { form: TriangleForm; tally: Tally }[] {
-  const byForm = new Map<TriangleForm, Attempt[]>()
-  for (const a of attempts) {
-    if (a.itemId !== itemId || !a.shapeForm) continue
-    byForm.set(a.shapeForm, [...(byForm.get(a.shapeForm) ?? []), a])
-  }
-  return [...byForm].map(([form, list]) => ({ form, tally: tally(list) }))
 }
 
 export type SessionPoint = Tally & {

@@ -6,7 +6,6 @@ import {
   type Variant,
 } from '@/content/categories'
 import { type CardFont, isCardFont } from '@/content/fonts'
-import { isTriangleForm, type TriangleForm } from '@/content/shapes'
 
 import { defaultEnabledVariants, type EnabledVariants } from './items'
 
@@ -33,8 +32,6 @@ export type Attempt = {
   sessionId: string
   /** The font a letter, numeral or word card was shown in. */
   font?: CardFont
-  /** The kind of triangle a triangle card showed. */
-  shapeForm?: TriangleForm
 }
 
 export type FlowKind = 'categories' | 'everything' | 'focus'
@@ -146,17 +143,7 @@ export function migrate(
 
 function normalizeAttempt(value: unknown): Attempt | null {
   if (!isRecord(value)) return null
-  const {
-    id,
-    itemId,
-    category,
-    variant,
-    result,
-    at,
-    sessionId,
-    font,
-    shapeForm,
-  } = value
+  const { id, itemId, category, variant, result, at, sessionId, font } = value
   if (
     typeof id !== 'string' ||
     typeof itemId !== 'string' ||
@@ -178,7 +165,6 @@ function normalizeAttempt(value: unknown): Attempt | null {
     at,
     sessionId,
     ...(isCardFont(font) ? { font } : {}),
-    ...(isTriangleForm(shapeForm) ? { shapeForm } : {}),
   }
 }
 

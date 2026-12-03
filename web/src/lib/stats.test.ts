@@ -3,7 +3,6 @@ import { describe, expect, it } from 'vitest'
 import {
   categorySummary,
   itemFontTallies,
-  itemShapeFormTallies,
   itemStats,
   itemVariantTallies,
   sessionTrend,
@@ -17,9 +16,6 @@ describe('stats', () => {
     attempt('letters:A', 'correct', { variant: 'lower', font: 'literata' }),
     attempt('letters:B', 'skipped', { variant: 'pair' }),
     attempt('shapes:star', 'correct', { sessionId: 's2' }),
-    attempt('shapes:triangle', 'correct', { shapeForm: 'scalene' }),
-    attempt('shapes:triangle', 'incorrect', { shapeForm: 'scalene' }),
-    attempt('shapes:triangle', 'correct', { shapeForm: 'isosceles' }),
   ]
 
   it('summarizes a category by status and card style', () => {
@@ -44,14 +40,6 @@ describe('stats', () => {
       { font: 'andika', tally: { answered: 1, correct: 1 } },
       { font: 'literata', tally: { answered: 2, correct: 1 } },
     ])
-  })
-
-  it('breaks the triangle down by form without splitting the item', () => {
-    expect(itemShapeFormTallies('shapes:triangle', attempts)).toEqual([
-      { form: 'scalene', tally: { answered: 2, correct: 1 } },
-      { form: 'isosceles', tally: { answered: 1, correct: 1 } },
-    ])
-    expect(itemStats(attempts).get('shapes:triangle')?.answered).toBe(3)
   })
 
   it('charts sessions with answers, oldest first', () => {
@@ -82,7 +70,7 @@ describe('stats', () => {
       attempts,
     )
     expect(trend.map(p => [p.sessionId, p.answered, p.correct])).toEqual([
-      ['s1', 6, 4],
+      ['s1', 3, 2],
       ['s2', 1, 1],
     ])
   })

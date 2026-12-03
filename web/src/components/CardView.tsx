@@ -20,7 +20,6 @@ export function CardView({ card }: { card: Card }) {
       data-variant={card.variant}
       data-item={card.itemId}
       data-font={card.font}
-      data-shape-form={card.shapeForm}
     >
       <CardContentView card={card} />
     </div>

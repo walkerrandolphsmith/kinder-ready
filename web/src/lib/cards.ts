@@ -7,6 +7,7 @@ import {
   SHAPE_COLORS,
   SHAPE_LABELS,
   SHAPE_MAX_ROTATION,
+  SHAPE_SCALE,
   TRIANGLE_FORMS,
   type TriangleForm,
 } from '@/content/shapes'
@@ -68,8 +69,6 @@ export type Card = {
   content: CardContent
   /** The font of a letter, numeral or word card, picked at random. */
   font?: CardFont
-  /** Which kind of triangle a triangle card shows. */
-  shapeForm?: TriangleForm
 }
 
 const TEXT_KINDS: ReadonlySet<CardContent['kind']> = new Set([
@@ -150,7 +149,7 @@ function content(item: Item, variant: Variant, rng: Rng): CardContent {
         shape,
         color: pick(rng, SHAPE_COLORS),
         turn: Math.round((rng() * 2 - 1) * max),
-        scale: 0.6 + rng() * 0.4,
+        scale: SHAPE_SCALE.min + rng() * (SHAPE_SCALE.max - SHAPE_SCALE.min),
         ...(shape === 'triangle' ? { form: pick(rng, TRIANGLE_FORMS) } : {}),
       }
     }
@@ -207,6 +206,5 @@ export function makeCard(
     ...(TEXT_KINDS.has(c.kind)
       ? { font: choice === 'mix' ? pick(rng, CARD_FONTS) : choice }
       : {}),
-    ...(c.kind === 'shape' && c.form ? { shapeForm: c.form } : {}),
   }
 }

@@ -149,20 +149,17 @@ describe('triangle forms', () => {
       const card = makeCard(item('shapes:triangle'), 'shape', rng)
       expect(card.itemId).toBe('shapes:triangle')
       expect(card.answer).toBe('triangle')
-      expect(card.shapeForm).toBeDefined()
-      if (card.content.kind === 'shape')
-        expect(card.content.form).toBe(card.shapeForm)
-      forms.add(card.shapeForm)
+      if (card.content.kind === 'shape') forms.add(card.content.form)
     }
     expect([...forms].sort()).toEqual([...TRIANGLE_FORMS].sort())
   })
 
   it('gives other shapes no triangle form', () => {
     const rng = seededRng(15)
-    for (const shape of SHAPES.filter(s => s !== 'triangle'))
-      expect(
-        makeCard(item(`shapes:${shape}`), 'shape', rng).shapeForm,
-      ).toBeUndefined()
+    for (const shape of SHAPES.filter(s => s !== 'triangle')) {
+      const { content } = makeCard(item(`shapes:${shape}`), 'shape', rng)
+      expect(content.kind === 'shape' && content.form).toBeFalsy()
+    }
   })
 })
 

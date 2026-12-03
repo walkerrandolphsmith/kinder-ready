@@ -15,7 +15,6 @@ import {
   accuracy,
   categorySummary,
   itemFontTallies,
-  itemShapeFormTallies,
   type ItemStat,
   itemStats,
   itemVariantTallies,
@@ -341,7 +340,6 @@ function ItemGrid({
   )
 }
 
-/** Accuracy by font, and by triangle form for the triangle. */
 function FontBreakdown({
   itemId,
   attempts,
@@ -350,32 +348,16 @@ function FontBreakdown({
   attempts: Attempt[]
 }) {
   const fonts = itemFontTallies(itemId, attempts)
-  const forms = itemShapeFormTallies(itemId, attempts)
-  if (fonts.length === 0 && forms.length === 0) return null
+  if (fonts.length === 0) return null
   return (
-    <>
-      {fonts.length > 0 ? (
-        <p className="mt-2 text-sm text-muted" data-test="font-breakdown">
-          By font:{' '}
-          {fonts
-            .map(
-              ({ font, tally }) =>
-                `${CARD_FONT_LABELS[font]} ${percent(tally)} of ${tally.answered}`,
-            )
-            .join(' · ')}
-        </p>
-      ) : null}
-      {forms.length > 0 ? (
-        <p className="mt-2 text-sm text-muted" data-test="form-breakdown">
-          By triangle form:{' '}
-          {forms
-            .map(
-              ({ form, tally }) =>
-                `${form} ${percent(tally)} of ${tally.answered}`,
-            )
-            .join(' · ')}
-        </p>
-      ) : null}
-    </>
+    <p className="mt-2 text-sm text-muted" data-test="font-breakdown">
+      By font:{' '}
+      {fonts
+        .map(
+          ({ font, tally }) =>
+            `${CARD_FONT_LABELS[font]} ${percent(tally)} of ${tally.answered}`,
+        )
+        .join(' · ')}
+    </p>
   )
 }

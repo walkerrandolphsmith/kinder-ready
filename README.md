@@ -38,7 +38,7 @@ yarn workspace web dev
 | Shapes      | circle, square, triangle, rectangle, oval, star, heart, diamond, pentagon, trapezoid, hexagon, octagon | Size, color and turn vary, so the child learns the shape and not one picture. A triangle card shows an equilateral, isosceles or scalene triangle at random |
 | Sight words | 50 words: the Dolch pre-primer list plus 10 primer words   | Word alone, word with a picture (only for words a picture can show)        |
 
-The triangle stays one tracked item, so its mastery is not split by form. Each answer records which form was shown, and the Progress page breaks the triangle's accuracy down by form.
+The triangle stays one tracked item, so its mastery is not split by form.
 
 Letters, numerals and sight words rotate among three legible fonts: Andika and Atkinson Hyperlegible (sans serif) and Literata (serif). They cover both the single-story and double-story "a". `web/src/content/fonts.ts` explains the choice. Under **Card styles**, **Font** keeps the mix (the default) or pins every one of these cards to one font. Each option shows a sample in its own font, and the choice is saved with the other settings.
 
@@ -68,11 +68,11 @@ An item's status comes from its last 4 answers, across all card styles. Skips do
 - **Needs work**: fewer than half correct.
 - **Learning**: anything else that has been tried.
 
-The Progress page shows accuracy and status counts for each category, accuracy by card style, a grid of every item colored by status with its last-tried date, and accuracy for each session. Tap an item for its accuracy by card style and by font (or, for the triangle, by form).
+The Progress page shows accuracy and status counts for each category, accuracy by card style, a grid of every item colored by status with its last-tried date, and accuracy for each session. Tap an item for its accuracy by card style and by font.
 
 ### Data
 
-Everything is saved under one localStorage key, `kinder-ready`, as versioned JSON (`web/src/lib/storage.ts`). Each answer stores the item, category, card style, font, triangle form, result, time and session.
+Everything is saved under one localStorage key, `kinder-ready`, as versioned JSON (`web/src/lib/storage.ts`). Each answer stores the item, category, card style, font, result, time and session.
 
 - **Schema changes**: bump `SCHEMA_VERSION` and add a migration to `MIGRATIONS`, keyed by the version it upgrades from.
 - **Unreadable data**: the app copies it to a `kinder-ready:backup:<time>` key and starts fresh.
