@@ -170,6 +170,20 @@ describe('migrate', () => {
     expect(dropped && 'font' in dropped).toBe(false)
   })
 
+  it('keeps a valid triangle form and drops an unknown one', () => {
+    const raw = {
+      version: 1,
+      attempts: [
+        attempt('shapes:triangle', 'correct', { shapeForm: 'scalene' }),
+        { ...attempt('shapes:triangle', 'correct'), shapeForm: 'obtuse' },
+      ],
+      sessions: [],
+    }
+    const [kept, dropped] = migrate(raw).attempts
+    expect(kept?.shapeForm).toBe('scalene')
+    expect(dropped && 'shapeForm' in dropped).toBe(false)
+  })
+
   it('keeps a pinned font and defaults a missing or unknown one to mix', () => {
     const base = { version: 1, attempts: [], sessions: [] }
     expect(

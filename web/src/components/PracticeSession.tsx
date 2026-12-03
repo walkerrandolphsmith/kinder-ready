@@ -11,6 +11,7 @@ import type { Result } from '@/lib/storage'
 import { getState, recordAttempt, removeAttempt } from '@/lib/store'
 
 import { CardView } from './CardView'
+import { SessionMenu } from './SessionMenu'
 
 export type Marked = { card: Card; attemptId: string; result: Result }
 
@@ -29,8 +30,9 @@ function drawCard(
 
 /**
  * The full-screen practice view. The child sees only the card. The parent
- * sees a small cue at the top and marks each answer with the big buttons at
- * the bottom; the next card comes right away.
+ * sees a small cue at the top and marks each answer with the two big buttons
+ * at the bottom, kept far apart; the next card comes right away. Skip, Peek,
+ * Undo and End live in the More menu in the top-right corner.
  */
 export function PracticeSession({
   sessionId,
@@ -50,6 +52,7 @@ export function PracticeSession({
   )
   const [marked, setMarked] = useState<Marked[]>([])
   const [peek, setPeek] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
 
   const mark = useCallback(
     (result: Result) => {
@@ -63,6 +66,7 @@ export function PracticeSession({
         at: Date.now(),
         sessionId,
         ...(card.font ? { font: card.font } : {}),
+        ...(card.shapeForm ? { shapeForm: card.shapeForm } : {}),
       })
       const next = [...marked, { card, attemptId, result }]
       setMarked(next)
@@ -81,9 +85,6 @@ export function PracticeSession({
     setCard(last.card)
     setPeek(false)
   }, [marked])
-
-  const showPeek = () => setPeek(true)
-  const hidePeek = () => setPeek(false)
 
   return (
     <div
@@ -111,11 +112,16 @@ export function PracticeSession({
         </p>
         <button
           type="button"
-          onClick={() => onFinish(marked)}
-          className="min-h-11 rounded-full px-4 font-bold text-brand-700 hover:bg-brand-50"
-          data-test="end-session"
+          onClick={() => setMenuOpen(true)}
+          aria-haspopup="dialog"
+          aria-expanded={menuOpen}
+          className="flex min-h-14 items-center gap-2 rounded-full border-2 border-gray-300 bg-white px-5 text-lg font-bold text-ink hover:bg-gray-50"
+          data-test="session-menu-open"
         >
-          End
+          <span aria-hidden="true" className="text-2xl leading-none">
+            ⋯
+          </span>
+          More
         </button>
       </header>
 
@@ -123,7 +129,7 @@ export function PracticeSession({
         <CardView card={card} />
       </main>
 
-      <footer className="relative z-10 grid grid-cols-[1fr_auto_1fr] items-stretch gap-3 p-3">
+      <footer className="relative z-10 grid grid-cols-[1fr_auto_1fr] items-stretch p-3">
         <button
           type="button"
           onClick={() => mark('incorrect')}
@@ -135,44 +141,8 @@ export function PracticeSession({
           </span>
           Incorrect
         </button>
-        <div className="flex flex-col gap-2">
-          <button
-            type="button"
-            onClick={() => mark('skipped')}
-            className="min-h-12 flex-1 rounded-2xl border-2 border-gray-300 px-5 text-lg font-bold text-ink active:bg-gray-100"
-            data-test="mark-skip"
-          >
-            Skip
-          </button>
-          <div className="flex gap-2">
-            <button
-              type="button"
-              onClick={undo}
-              disabled={marked.length === 0}
-              className="min-h-11 flex-1 rounded-2xl border-2 border-gray-300 px-3 text-base font-bold text-ink active:bg-gray-100 disabled:opacity-40"
-              data-test="undo"
-            >
-              Undo
-            </button>
-            <button
-              type="button"
-              aria-pressed={peek}
-              onPointerDown={showPeek}
-              onPointerUp={hidePeek}
-              onPointerLeave={hidePeek}
-              onPointerCancel={hidePeek}
-              onKeyDown={e => {
-                if (e.key === ' ' || e.key === 'Enter') showPeek()
-              }}
-              onKeyUp={hidePeek}
-              onContextMenu={e => e.preventDefault()}
-              className="min-h-11 flex-1 touch-none rounded-2xl border-2 border-gray-300 px-3 text-base font-bold text-ink select-none active:bg-amber-100"
-              data-test="peek"
-            >
-              Peek
-            </button>
-          </div>
-        </div>
+        {/* An empty gap between the two marks makes a mis-tap unlikely. */}
+        <div aria-hidden="true" className="w-[14vw] min-w-16" />
         <button
           type="button"
           onClick={() => mark('correct')}
@@ -185,6 +155,18 @@ export function PracticeSession({
           Correct
         </button>
       </footer>
+
+      <SessionMenu
+        open={menuOpen}
+        onClose={() => setMenuOpen(false)}
+        canUndo={marked.length > 0}
+        peeking={peek}
+        markedCount={marked.length}
+        onSkip={() => mark('skipped')}
+        onPeek={() => setPeek(p => !p)}
+        onUndo={undo}
+        onEnd={() => onFinish(marked)}
+      />
     </div>
   )
 }

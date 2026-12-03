@@ -1,5 +1,34 @@
 @import 'tailwindcss';
 
+/*
+ * Tailwind 4's preflight gives buttons the default arrow cursor. Every
+ * control here is tappable, so show the pointer everywhere in one place,
+ * and not-allowed when a control is off (disabled or aria-disabled, like the
+ * last card style left in a category).
+ */
+@layer base {
+  button,
+  [role='button'],
+  [role='checkbox'],
+  [role='radio'],
+  [role='switch'],
+  a[href],
+  summary,
+  select,
+  label:has(input),
+  input[type='checkbox'],
+  input[type='radio'],
+  input[type='file'] {
+    cursor: pointer;
+  }
+  button:disabled,
+  [aria-disabled='true'],
+  label:has(input:disabled),
+  input:disabled {
+    cursor: not-allowed;
+  }
+}
+
 @theme {
   --font-sans:
     var(--font-andika), ui-rounded, 'Trebuchet MS', system-ui, sans-serif;

@@ -7,6 +7,8 @@ import {
   SHAPE_COLORS,
   SHAPE_LABELS,
   SHAPE_MAX_ROTATION,
+  TRIANGLE_FORMS,
+  type TriangleForm,
 } from '@/content/shapes'
 import { SIGHT_WORDS } from '@/content/sightWords'
 
@@ -41,7 +43,15 @@ export type CardContent =
       columns: number
       rows: number
     }
-  | { kind: 'shape'; shape: Shape; color: string; turn: number; scale: number }
+  | {
+      kind: 'shape'
+      shape: Shape
+      color: string
+      turn: number
+      scale: number
+      /** Triangles only: which kind of triangle is drawn. */
+      form?: TriangleForm
+    }
   | { kind: 'word'; word: string; picture?: string }
 
 /** One card as shown: an item, the style it is shown in, and the look. */
@@ -51,13 +61,15 @@ export type Card = {
   itemId: string
   category: Category
   variant: Variant
-  /** What the child should say. Hidden until the parent holds "Peek". */
+  /** What the child should say. Hidden until the parent peeks from the menu. */
   answer: string
   /** The small prompt for the parent. */
   cue: string
   content: CardContent
   /** The font of a letter, numeral or word card, picked at random. */
   font?: CardFont
+  /** Which kind of triangle a triangle card shows. */
+  shapeForm?: TriangleForm
 }
 
 const TEXT_KINDS: ReadonlySet<CardContent['kind']> = new Set([
@@ -139,6 +151,7 @@ function content(item: Item, variant: Variant, rng: Rng): CardContent {
         color: pick(rng, SHAPE_COLORS),
         turn: Math.round((rng() * 2 - 1) * max),
         scale: 0.6 + rng() * 0.4,
+        ...(shape === 'triangle' ? { form: pick(rng, TRIANGLE_FORMS) } : {}),
       }
     }
     case 'sight': {
@@ -194,5 +207,6 @@ export function makeCard(
     ...(TEXT_KINDS.has(c.kind)
       ? { font: choice === 'mix' ? pick(rng, CARD_FONTS) : choice }
       : {}),
+    ...(c.kind === 'shape' && c.form ? { shapeForm: c.form } : {}),
   }
 }

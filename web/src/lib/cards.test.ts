@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import { CARD_FONTS } from '@/content/fonts'
 import { LETTER_PICTURES } from '@/content/letterPictures'
-import { SHAPE_MAX_ROTATION, SHAPES } from '@/content/shapes'
+import { SHAPE_MAX_ROTATION, SHAPES, TRIANGLE_FORMS } from '@/content/shapes'
 
 import { makeCard, scatterGrid, scatterSpots } from './cards'
 import { getItem, type Item } from './items'
@@ -138,5 +138,38 @@ describe('pinned card font', () => {
     expect(
       makeCard(item('counting:14'), 'scattered', rng, opts).font,
     ).toBeUndefined()
+  })
+})
+
+describe('triangle forms', () => {
+  it('draws every triangle form at random, all as one triangle item', () => {
+    const rng = seededRng(14)
+    const forms = new Set<string | undefined>()
+    for (let i = 0; i < 60; i++) {
+      const card = makeCard(item('shapes:triangle'), 'shape', rng)
+      expect(card.itemId).toBe('shapes:triangle')
+      expect(card.answer).toBe('triangle')
+      expect(card.shapeForm).toBeDefined()
+      if (card.content.kind === 'shape')
+        expect(card.content.form).toBe(card.shapeForm)
+      forms.add(card.shapeForm)
+    }
+    expect([...forms].sort()).toEqual([...TRIANGLE_FORMS].sort())
+  })
+
+  it('gives other shapes no triangle form', () => {
+    const rng = seededRng(15)
+    for (const shape of SHAPES.filter(s => s !== 'triangle'))
+      expect(
+        makeCard(item(`shapes:${shape}`), 'shape', rng).shapeForm,
+      ).toBeUndefined()
+  })
+})
+
+describe('shape items', () => {
+  it('tracks the four added shapes as their own items', () => {
+    for (const shape of ['pentagon', 'trapezoid', 'hexagon', 'octagon'])
+      expect(getItem(`shapes:${shape}`)?.label).toBe(shape)
+    expect(SHAPES).toHaveLength(12)
   })
 })

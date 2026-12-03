@@ -7,6 +7,10 @@ export const SHAPES = [
   'star',
   'heart',
   'diamond',
+  'pentagon',
+  'trapezoid',
+  'hexagon',
+  'octagon',
 ] as const
 
 export type Shape = (typeof SHAPES)[number]
@@ -20,6 +24,26 @@ export const SHAPE_LABELS: Record<Shape, string> = {
   star: 'star',
   heart: 'heart',
   diamond: 'diamond (rhombus)',
+  pentagon: 'pentagon',
+  trapezoid: 'trapezoid',
+  hexagon: 'hexagon',
+  octagon: 'octagon',
+}
+
+/**
+ * A triangle card shows one of these at random, so the child learns that all
+ * three are triangles. They stay one tracked item; the form shown is recorded
+ * on each attempt.
+ */
+export const TRIANGLE_FORMS = ['equilateral', 'isosceles', 'scalene'] as const
+
+export type TriangleForm = (typeof TRIANGLE_FORMS)[number]
+
+export function isTriangleForm(value: unknown): value is TriangleForm {
+  return (
+    typeof value === 'string' &&
+    (TRIANGLE_FORMS as readonly string[]).includes(value)
+  )
 }
 
 /**
@@ -36,6 +60,10 @@ export const SHAPE_MAX_ROTATION: Record<Shape, number> = {
   star: 30,
   heart: 15,
   diamond: 5,
+  pentagon: 36,
+  trapezoid: 15,
+  hexagon: 30,
+  octagon: 22,
 }
 
 /** Fill colors with strong contrast on the white card. */

@@ -1,7 +1,25 @@
-import type { Shape } from '@/content/shapes'
+import type { Shape, TriangleForm } from '@/content/shapes'
+
+/** Points of a regular polygon with `sides` sides around (100, 100). */
+function regularPolygon(sides: number, radius: number): string {
+  return Array.from({ length: sides }, (_, i) => {
+    // Start at the top so a pentagon stands on a flat side.
+    const angle = (2 * Math.PI * i) / sides - Math.PI / 2
+    return `${(100 + radius * Math.cos(angle)).toFixed(1)},${(100 + radius * Math.sin(angle)).toFixed(1)}`
+  }).join(' ')
+}
+
+const TRIANGLE_POINTS: Record<TriangleForm, string> = {
+  // All sides equal (side 180).
+  equilateral: '100,22 190,178 10,178',
+  // Two equal sides, tall and narrow.
+  isosceles: '100,6 158,194 42,194',
+  // All three sides different.
+  scalene: '62,18 194,176 6,148',
+}
 
 // Each shape is drawn in a 200 × 200 box around its center (100, 100).
-function ShapePath({ shape }: { shape: Shape }) {
+function ShapePath({ shape, form }: { shape: Shape; form?: TriangleForm }) {
   switch (shape) {
     case 'circle':
       return <circle cx={100} cy={100} r={88} />
@@ -12,7 +30,27 @@ function ShapePath({ shape }: { shape: Shape }) {
     case 'oval':
       return <ellipse cx={100} cy={100} rx={92} ry={56} />
     case 'triangle':
-      return <polygon points="100,14 190,170 10,170" />
+      return <polygon points={TRIANGLE_POINTS[form ?? 'equilateral']} />
+    case 'pentagon':
+      return <polygon points={regularPolygon(5, 94)} />
+    case 'hexagon':
+      // Flat top and bottom.
+      return (
+        <polygon
+          points={regularPolygon(6, 92)}
+          transform="rotate(30 100 100)"
+        />
+      )
+    case 'octagon':
+      return (
+        <polygon
+          points={regularPolygon(8, 92)}
+          transform="rotate(22.5 100 100)"
+        />
+      )
+    case 'trapezoid':
+      // Isosceles: a long base, a short top and equal slanted sides.
+      return <polygon points="6,150 194,150 144,50 56,50" />
     case 'diamond':
       return <polygon points="100,6 162,100 100,194 38,100" />
     case 'star': {
@@ -37,11 +75,13 @@ export function ShapeSvg({
   color,
   turn,
   scale,
+  form,
 }: {
   shape: Shape
   color: string
   turn: number
   scale: number
+  form?: TriangleForm
 }) {
   return (
     <svg
@@ -58,7 +98,7 @@ export function ShapeSvg({
         strokeWidth={4 / scale}
         strokeLinejoin="round"
       >
-        <ShapePath shape={shape} />
+        <ShapePath shape={shape} form={form} />
       </g>
     </svg>
   )

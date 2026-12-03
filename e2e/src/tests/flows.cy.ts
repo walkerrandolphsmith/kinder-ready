@@ -11,7 +11,7 @@ function collectCards(count: number) {
         variant: String($card.attr('data-variant')),
       })
     })
-    cy.get('[data-test=mark-skip]').click()
+    cy.sessionAction('mark-skip')
   }
   return cy.wrap(seen)
 }
@@ -25,23 +25,61 @@ describe('practice flows', () => {
     collectCards(30).then(seen => {
       const categories = new Set(seen.map(s => s.category))
       expect([...categories].sort()).to.deep.equal(['letters', 'numbers'])
-      seen.slice(1).forEach((s, i) => expect(s.item).not.to.equal(seen[i]!.item))
+      seen
+        .slice(1)
+        .forEach((s, i) => expect(s.item).not.to.equal(seen[i]!.item))
     })
+  })
+
+  it('shows card styles open, only for the selected categories', () => {
+    cy.visitApp('/')
+    // Letters is selected by default: its style tiles and the font picker
+    // show without any extra tap.
+    cy.get('[data-test=card-styles]').should('be.visible')
+    cy.get('[data-test=variant-letters-pair]')
+      .should('be.visible')
+      .and('have.css', 'cursor', 'pointer')
+      .and('have.attr', 'role', 'checkbox')
+      .and('have.attr', 'aria-checked', 'true')
+    cy.get('[data-test=font-picker]').should('be.visible')
+    cy.get('[data-test=variant-shapes-shape]').should('not.exist')
+
+    // Shapes only: shape styles show, letter styles and fonts do not.
+    cy.get('[data-test=category-shapes]').click()
+    cy.get('[data-test=category-letters]').click()
+    cy.get('[data-test=variant-shapes-shape]').should('be.visible')
+    cy.get('[data-test=variant-letters-pair]').should('not.exist')
+    cy.get('[data-test=font-picker]').should('not.exist')
+
+    // Mix everything shows every category's styles.
+    cy.get('[data-test=flow-everything]').click()
+    cy.get('[data-test=variant-letters-pair]').should('be.visible')
+    cy.get('[data-test=variant-sight-picture]').should('be.visible')
   })
 
   it('pins every text card to the chosen font and remembers it', () => {
     cy.visitApp('/')
-    cy.get('[data-test=category-letters]').should('have.attr', 'aria-pressed', 'true')
+    cy.get('[data-test=category-letters]').should(
+      'have.attr',
+      'aria-pressed',
+      'true',
+    )
     cy.get('[data-test=category-sight]').click()
-    cy.get('[data-test=card-styles] summary').click()
     cy.get('[data-test=font-mix]').should('have.attr', 'aria-checked', 'true')
     cy.get('[data-test=font-literata]').click()
-    cy.get('[data-test=font-literata]').should('have.attr', 'aria-checked', 'true')
+    cy.get('[data-test=font-literata]').should(
+      'have.attr',
+      'aria-checked',
+      'true',
+    )
 
     cy.reload()
     cy.get('[data-loaded="true"]').should('exist')
-    cy.get('[data-test=card-styles] summary').click()
-    cy.get('[data-test=font-literata]').should('have.attr', 'aria-checked', 'true')
+    cy.get('[data-test=font-literata]').should(
+      'have.attr',
+      'aria-checked',
+      'true',
+    )
     cy.get('[data-test=font-mix]').should('have.attr', 'aria-checked', 'false')
 
     // Shapes are off, and letters and sight words are always text cards.
@@ -49,7 +87,7 @@ describe('practice flows', () => {
     cy.get('[data-test=start]').click()
     for (let i = 0; i < 15; i++) {
       cy.get('[data-test=card]').should('have.attr', 'data-font', 'literata')
-      cy.get('[data-test=mark-skip]').click()
+      cy.sessionAction('mark-skip')
     }
   })
 
@@ -57,11 +95,22 @@ describe('practice flows', () => {
     cy.visitApp('/')
     cy.get('[data-test=category-letters]').click()
     cy.get('[data-test=category-numbers]').click()
-    cy.get('[data-test=card-styles] summary').click()
-    cy.get('[data-test=variant-numbers-numeral]').uncheck()
-    cy.get('[data-test=variant-numbers-objects]').uncheck()
+    cy.get('[data-test=variant-numbers-numeral]')
+      .should('have.attr', 'aria-checked', 'true')
+      .click()
+      .should('have.attr', 'aria-checked', 'false')
+    cy.get('[data-test=variant-numbers-objects]').click()
     // The last style in a category cannot be turned off.
-    cy.get('[data-test=variant-numbers-fingers]').should('be.disabled')
+    cy.get('[data-test=variant-numbers-fingers]')
+      .should('have.attr', 'aria-disabled', 'true')
+      .and('have.css', 'cursor', 'not-allowed')
+      .click()
+      .should('have.attr', 'aria-checked', 'true')
+    // Turning a style back on works.
+    cy.get('[data-test=variant-numbers-objects]')
+      .click()
+      .should('have.attr', 'aria-checked', 'true')
+    cy.get('[data-test=variant-numbers-objects]').click()
     cy.get('[data-test=start]').click()
     collectCards(10).then(seen => {
       seen.forEach(s => {

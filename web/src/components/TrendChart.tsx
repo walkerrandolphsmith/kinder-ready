@@ -128,9 +128,7 @@ export function TrendChart({ points }: { points: SessionPoint[] }) {
             ) : null}
           </svg>
           <details className="mt-2 text-base">
-            <summary className="cursor-pointer font-bold">
-              Show as a table
-            </summary>
+            <summary className="font-bold">Show as a table</summary>
             <table className="mt-2 w-full text-left">
               <thead>
                 <tr>

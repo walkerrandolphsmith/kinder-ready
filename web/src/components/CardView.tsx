@@ -20,6 +20,7 @@ export function CardView({ card }: { card: Card }) {
       data-variant={card.variant}
       data-item={card.itemId}
       data-font={card.font}
+      data-shape-form={card.shapeForm}
     >
       <CardContentView card={card} />
     </div>
@@ -75,6 +76,7 @@ function CardContentView({ card }: { card: Card }) {
           color={c.color}
           turn={c.turn}
           scale={c.scale}
+          {...(c.form ? { form: c.form } : {})}
         />
       )
     case 'word':

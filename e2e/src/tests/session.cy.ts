@@ -1,8 +1,16 @@
 describe('a practice session', () => {
   it('records answers, updates progress and keeps it after a reload', () => {
     cy.visitApp('/')
-    cy.get('[data-test=flow-categories]').should('have.attr', 'aria-checked', 'true')
-    cy.get('[data-test=category-letters]').should('have.attr', 'aria-pressed', 'true')
+    cy.get('[data-test=flow-categories]').should(
+      'have.attr',
+      'aria-checked',
+      'true',
+    )
+    cy.get('[data-test=category-letters]').should(
+      'have.attr',
+      'aria-pressed',
+      'true',
+    )
     cy.get('[data-test=length-10]').click()
     cy.get('[data-test=start]').click()
 
@@ -11,30 +19,35 @@ describe('a practice session', () => {
     cy.get('[data-test=cue]').should('contain', 'What letter is this?')
     cy.get('[data-test=card]').should('have.attr', 'data-category', 'letters')
 
-    // The answer stays hidden until the parent holds Peek.
+    // Only the two marks are on the card; the rest is in the More menu.
+    cy.get('[data-test=mark-skip]').should('not.be.visible')
+    // The answer stays hidden until the parent peeks from the menu.
     cy.get('[data-test=card]')
       .invoke('attr', 'data-item')
       .then(itemId => {
         const letter = String(itemId).split(':')[1]
         cy.get('[data-test=cue]').should('not.contain', 'Answer:')
-        cy.get('[data-test=peek]').trigger('pointerdown')
+        cy.sessionAction('peek')
+        cy.get('[data-test=session-menu]').should('not.be.visible')
         // A lowercase-only card answers "f", so match either case.
         cy.get('[data-test=cue]')
           .invoke('text')
           .should('match', new RegExp(`Answer:.*${letter}`, 'i'))
-        cy.get('[data-test=peek]').trigger('pointerup')
+        cy.sessionAction('peek')
         cy.get('[data-test=cue]').should('not.contain', 'Answer:')
       })
 
     const mark = (what: 'correct' | 'incorrect' | 'skip') =>
-      cy.get(`[data-test=mark-${what}]`).click()
+      what === 'skip'
+        ? cy.sessionAction('mark-skip')
+        : cy.get(`[data-test=mark-${what}]`).click()
 
     mark('correct')
     mark('correct')
     cy.get('[data-test=progress]').should('have.text', '3 / 10')
     mark('incorrect')
     cy.get('[data-test=progress]').should('have.text', '4 / 10')
-    cy.get('[data-test=undo]').click()
+    cy.sessionAction('undo')
     cy.get('[data-test=progress]').should('have.text', '3 / 10')
     // Final marks: 6 correct, 3 incorrect, 1 skipped.
     mark('correct')
@@ -82,9 +95,59 @@ describe('a practice session', () => {
     cy.visitApp('/')
     cy.get('[data-test=start]').click()
     cy.get('[data-test=mark-correct]').click()
-    cy.get('[data-test=end-session]').click()
-    cy.get('[data-test=summary-score]').should('have.text', '1 correct out of 1')
+    cy.sessionAction('end-session')
+    // With a card marked, ending asks first.
+    cy.get('[data-test=confirm-end]').click()
+    cy.get('[data-test=summary-score]').should(
+      'have.text',
+      '1 correct out of 1',
+    )
     cy.get('[data-test=summary-done]').click()
     cy.get('[data-test=setup]').should('be.visible')
+  })
+
+  it('keeps the extra actions in a menu that closes every usual way', () => {
+    cy.visitApp('/')
+    cy.get('[data-test=start]').click()
+    const open = () => {
+      cy.get('[data-test=session-menu-open]').click()
+      cy.get('[data-test=session-menu]').should('be.visible')
+    }
+    const closed = () =>
+      cy.get('[data-test=session-menu]').should('not.be.visible')
+
+    // Nothing to undo yet, so Undo is off.
+    open()
+    cy.get('[data-test=undo]')
+      .should('be.disabled')
+      .and('have.css', 'cursor', 'not-allowed')
+    // Every enabled control shows the pointer.
+    for (const control of ['mark-skip', 'peek', 'end-session', 'menu-close'])
+      cy.get(`[data-test=${control}]`).should('have.css', 'cursor', 'pointer')
+    // The close button, Escape and a tap outside each close it.
+    cy.get('[data-test=menu-close]').click()
+    closed()
+    open()
+    // Focus starts inside the menu.
+    cy.focused().should('have.attr', 'data-test', 'menu-close').type('{esc}')
+    closed()
+    open()
+    cy.get('[data-test=session-menu]').click(5, 5)
+    closed()
+
+    // After a mark, End asks first, and Keep going returns to the same card.
+    cy.get('[data-test=mark-correct]').click()
+    cy.get('[data-test=card]')
+      .invoke('attr', 'data-item')
+      .then(item => {
+        open()
+        cy.get('[data-test=undo]').should('not.be.disabled')
+        cy.get('[data-test=end-session]').click()
+        cy.get('[data-test=cancel-end]').click()
+        cy.get('[data-test=menu-close]').click()
+        closed()
+        cy.get('[data-test=card]').should('have.attr', 'data-item', item)
+        cy.get('[data-test=progress]').should('have.text', '2 / 10')
+      })
   })
 })
