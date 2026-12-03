@@ -29,24 +29,29 @@ function bezierPoint(p0: Point, [p1, p2, p3]: Bezier, t: number): Point {
   return [at(0), at(1)]
 }
 
-/** Furthest distance of the outline itself from the center (100, 100). */
-function outlineExtent(g: ShapeGeometry): number {
+/** Points along the outline itself, densely enough for curves. */
+function outlinePoints(g: ShapeGeometry): Point[] {
+  const around = (rx: number, ry: number) =>
+    Array.from({ length: 360 }, (_, i): Point => {
+      const a = (i * Math.PI) / 180
+      return [100 + rx * Math.cos(a), 100 + ry * Math.sin(a)]
+    })
   switch (g.kind) {
     case 'circle':
-      return g.r
+      return around(g.r, g.r)
     case 'ellipse':
-      return Math.max(g.rx, g.ry)
+      return around(g.rx, g.ry)
     case 'polygon':
-      return Math.max(...g.points.map(dist))
+      return g.points
     case 'curve': {
-      let max = dist(g.start)
+      const points: Point[] = [g.start]
       let from = g.start
       for (const seg of g.segments) {
-        for (let i = 0; i <= 200; i++)
-          max = Math.max(max, dist(bezierPoint(from, seg, i / 200)))
+        for (let i = 1; i <= 200; i++)
+          points.push(bezierPoint(from, seg, i / 200))
         from = seg[2]
       }
-      return max
+      return points
     }
   }
 }
@@ -66,11 +71,21 @@ describe('shape geometry', () => {
     'keeps $name inside the box at any turn',
     ({ shape, form }) => {
       const extent =
-        outlineExtent(shapeGeometry(shape, form)) * SHAPE_SCALE.max +
+        Math.max(...outlinePoints(shapeGeometry(shape, form)).map(dist)) *
+          SHAPE_SCALE.max +
         SHAPE_STROKE_WIDTH / 2
       expect(extent).toBeLessThanOrEqual(98)
     },
   )
+
+  it.each(cases)('centers the box around $name', ({ shape, form }) => {
+    const points = outlinePoints(shapeGeometry(shape, form))
+    const xs = points.map(([x]) => x)
+    const ys = points.map(([, y]) => y)
+    const mid = (v: number[]) => (Math.min(...v) + Math.max(...v)) / 2
+    expect(Math.abs(mid(xs) - 100)).toBeLessThanOrEqual(4)
+    expect(Math.abs(mid(ys) - 100)).toBeLessThanOrEqual(4)
+  })
 
   it('keeps a turned full-size scalene triangle corner inside the box', () => {
     const g = shapeGeometry('triangle', 'scalene')

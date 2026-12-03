@@ -8,7 +8,8 @@ export type Bezier = readonly [Point, Point, Point]
 /**
  * The outline of a shape in a 200 × 200 box around its center (100, 100).
  * Every stroked outline stays within 98 of the center, so a card can turn it
- * any way at full size without a corner leaving the box.
+ * any way at full size without a corner leaving the box, and its bounding box
+ * is centered so it sits in the middle of the card.
  */
 export type ShapeGeometry =
   | { kind: 'circle'; r: number }
@@ -32,56 +33,65 @@ function regularPolygon(
   })
 }
 
+/** Moves points so their bounding box is centered on (100, 100). */
+function boxCentered(points: Point[]): Point[] {
+  const xs = points.map(([x]) => x)
+  const ys = points.map(([, y]) => y)
+  const dx = 100 - (Math.min(...xs) + Math.max(...xs)) / 2
+  const dy = 100 - (Math.min(...ys) + Math.max(...ys)) / 2
+  return points.map(([x, y]) => [x + dx, y + dy])
+}
+
 const TRIANGLE_POINTS: Record<TriangleForm, Point[]> = {
-  // All sides equal, centered on (100, 100).
-  equilateral: regularPolygon(3, 94),
+  // All sides equal.
+  equilateral: boxCentered(regularPolygon(3, 83)),
   // Two equal sides, tall and narrow.
   isosceles: [
-    [100, 6],
-    [136, 186],
-    [64, 186],
+    [100, 11],
+    [135, 189],
+    [65, 189],
   ],
   // All three sides and angles different.
   scalene: [
-    [53, 19],
-    [193, 116],
-    [9, 124],
+    [57, 53],
+    [183, 140],
+    [17, 147],
   ],
 }
 
 const HEART: ShapeGeometry = {
   kind: 'curve',
-  start: [100, 184],
+  start: [100, 177],
   segments: [
     [
-      [44, 142],
-      [14, 109],
-      [14, 74],
+      [45, 136],
+      [16, 103],
+      [16, 69],
     ],
     [
-      [14, 44],
-      [39, 27],
-      [63, 27],
+      [16, 40],
+      [40, 23],
+      [64, 23],
     ],
     [
-      [81, 27],
-      [94, 39],
-      [100, 54],
+      [81, 23],
+      [94, 35],
+      [100, 50],
     ],
     [
-      [106, 39],
-      [119, 27],
-      [137, 27],
+      [106, 35],
+      [119, 23],
+      [136, 23],
     ],
     [
-      [161, 27],
-      [186, 44],
-      [186, 74],
+      [160, 23],
+      [184, 40],
+      [184, 69],
     ],
     [
-      [186, 109],
-      [156, 142],
-      [100, 184],
+      [184, 103],
+      [155, 136],
+      [100, 177],
     ],
   ],
 }
@@ -118,7 +128,7 @@ export function shapeGeometry(
     case 'triangle':
       return { kind: 'polygon', points: TRIANGLE_POINTS[form ?? 'equilateral'] }
     case 'pentagon':
-      return { kind: 'polygon', points: regularPolygon(5, 94) }
+      return { kind: 'polygon', points: boxCentered(regularPolygon(5, 88)) }
     case 'hexagon':
       // Flat top and bottom.
       return { kind: 'polygon', points: regularPolygon(6, 92, 30) }
@@ -146,14 +156,15 @@ export function shapeGeometry(
         ],
       }
     case 'star':
-      // Lowered a little so the five points look centered.
       return {
         kind: 'polygon',
-        points: Array.from({ length: 10 }, (_, i): Point => {
-          const r = i % 2 === 0 ? 90 : 36
-          const angle = (Math.PI / 5) * i - Math.PI / 2
-          return [100 + r * Math.cos(angle), 104 + r * Math.sin(angle)]
-        }),
+        points: boxCentered(
+          Array.from({ length: 10 }, (_, i): Point => {
+            const r = i % 2 === 0 ? 88 : 35
+            const angle = (Math.PI / 5) * i - Math.PI / 2
+            return [100 + r * Math.cos(angle), 100 + r * Math.sin(angle)]
+          }),
+        ),
       }
     case 'heart':
       return HEART
