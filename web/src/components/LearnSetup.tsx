@@ -95,19 +95,14 @@ export function LearnSetup({
     >
       <h1 className="text-3xl font-bold sm:text-4xl">Learn letter sounds</h1>
 
-      {sounds.status === 'missing' ? (
-        <div
-          role="status"
+      {sounds.status === 'error' ? (
+        <p
+          role="alert"
           className="rounded-2xl border-2 border-amber-400 bg-amber-50 p-4 text-lg"
-          data-test="sounds-missing"
+          data-test="sounds-error"
         >
-          <p className="font-bold">The sounds are not generated.</p>
-          <p className="mt-1 text-base">
-            This copy of the app was built without the Azure Speech key, so it
-            has no letter sounds. To add them, set the key and build again. The
-            README tells you how (“Letter sounds”).
-          </p>
-        </div>
+          The sounds did not load. Check the connection, then reload the page.
+        </p>
       ) : null}
 
       <section aria-labelledby="mode-heading" className="flex flex-col gap-3">
@@ -163,7 +158,6 @@ export function LearnSetup({
           {LETTER_SOUNDS.map(sound => {
             const checked = learn.letters.includes(sound.letter)
             const onlyOne = checked && learn.letters.length === 1
-            const missing = manifest !== null && !ready(sound.letter)
             return (
               <button
                 key={sound.letter}
@@ -171,12 +165,12 @@ export function LearnSetup({
                 role="checkbox"
                 aria-checked={checked}
                 aria-disabled={onlyOne || undefined}
-                aria-label={`${sound.letter.toUpperCase()}${sound.letter}, sound ${soundLabel(sound)}${missing ? ', no sound yet' : ''}`}
+                aria-label={`${sound.letter.toUpperCase()}${sound.letter}, sound ${soundLabel(sound)}`}
                 title={
                   onlyOne ? 'Each lesson keeps at least one letter' : undefined
                 }
                 onClick={() => toggleLetter(sound.letter)}
-                className={`${tileClass(checked)} flex min-h-24 flex-col items-start justify-between pr-9 ${missing ? 'opacity-50' : ''}`}
+                className={`${tileClass(checked)} flex min-h-24 flex-col items-start justify-between pr-9`}
                 data-test={`learn-letter-${sound.letter}`}
               >
                 <CheckBadge selected={checked} />

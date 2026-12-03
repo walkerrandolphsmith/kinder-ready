@@ -1,0 +1,1 @@
+{"key":"phonemes/w","kind":"phonemes","text":"w","voice":"jenny","audio":"audio.mp3","mouth":"mouth.svg","durationMs":1252.0833,"onsetMs":155,"firstVisemeMs":108.824,"syncOffsetMs":6,"svgTimeOffsetSec":0.4037,"visemes":[{"id":0,"offsetMs":50},{"id":7,"offsetMs":108.824},{"id":0,"offsetMs":344}],"letters":[{"char":"w","startMs":108.8,"endMs":344}],"approximate":false}

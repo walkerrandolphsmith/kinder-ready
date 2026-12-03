@@ -1,4 +1,4 @@
-// A synthetic stand-in for Azure output, for tests: tone WAV files, made-up
+// A synthetic stand-in for Azure output, for the generator's unit tests: tone WAV files, made-up
 // visemes and a small SMIL mouth SVG shaped like Azure's (a lead-in step,
 // then one <animate> per viseme, each beginning on the last one's end).
 // Nothing here is Azure output.

@@ -1,0 +1,1 @@
+{"key":"phonemes/d","kind":"phonemes","text":"d","voice":"guy","audio":"audio.mp3","mouth":"mouth.svg","durationMs":1323.5416,"onsetMs":175,"firstVisemeMs":138.235,"syncOffsetMs":0,"svgTimeOffsetSec":0.3743,"visemes":[{"id":0,"offsetMs":50},{"id":19,"offsetMs":138.235},{"id":0,"offsetMs":373}],"letters":[{"char":"d","startMs":138.2,"endMs":373}],"approximate":false}

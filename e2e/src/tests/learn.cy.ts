@@ -11,14 +11,11 @@ function pickLetters(wanted: string[]) {
 }
 
 describe('Learn letter sounds', () => {
-  it('says so when the sounds were not generated', () => {
-    cy.serveSounds({ missing: true })
+  it('says so when the sounds do not load', () => {
+    cy.intercept('GET', '/sounds/manifest.json', { statusCode: 404 })
     cy.visitApp('/learn/')
-    cy.get('[data-test=sounds-missing]')
-      .should('be.visible')
-      .and('contain', 'not generated')
+    cy.get('[data-test=sounds-error]').should('be.visible')
     cy.get('[data-test=learn-start]').should('be.disabled')
-    cy.get('[data-test=voice-picker]').should('not.exist')
     // The lessons can still be looked at and chosen.
     cy.get('[data-test=learn-mode-words]')
       .should('have.css', 'cursor', 'pointer')
@@ -27,12 +24,12 @@ describe('Learn letter sounds', () => {
   })
 
   it('teaches a sound with the mouth, in the pinned voice', () => {
-    cy.serveSounds()
     cy.visitApp('/learn/')
-    cy.get('[data-test=sounds-missing]').should('not.exist')
-    // Ana is the default voice; only generated voices are offered.
+    cy.get('[data-test=sounds-error]').should('not.exist')
+    // Ana is the default voice, then Jenny, Ava and Guy, or a mix.
     cy.get('[data-test=voice-ana]').should('have.attr', 'aria-checked', 'true')
-    cy.get('[data-test=voice-guy]').should('not.exist')
+    for (const voice of ['mix', 'jenny', 'ava', 'guy'])
+      cy.get(`[data-test=voice-${voice}]`).should('exist')
     cy.get('[data-test=voice-jenny]')
       .should('have.css', 'cursor', 'pointer')
       .click()
@@ -74,7 +71,6 @@ describe('Learn letter sounds', () => {
   })
 
   it('lights up each letter of a word as it is said', () => {
-    cy.serveSounds()
     cy.visitApp('/learn/')
     pickLetters(['m'])
     cy.get('[data-test=learn-mode-words]').click()
@@ -100,7 +96,6 @@ describe('Learn letter sounds', () => {
   })
 
   it('saves Say it back marks under Letter sounds', () => {
-    cy.serveSounds()
     cy.visitApp('/learn/')
     pickLetters(['m', 's'])
     cy.get('[data-test=voice-mix]').click()

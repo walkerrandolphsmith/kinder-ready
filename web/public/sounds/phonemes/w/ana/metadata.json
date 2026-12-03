@@ -1,0 +1,1 @@
+{"key":"phonemes/w","kind":"phonemes","text":"w","voice":"ana","audio":"audio.mp3","mouth":"mouth.svg","durationMs":1340.3333,"onsetMs":100,"firstVisemeMs":108.824,"syncOffsetMs":0,"svgTimeOffsetSec":0.4037,"visemes":[{"id":0,"offsetMs":50},{"id":7,"offsetMs":108.824},{"id":0,"offsetMs":417}],"letters":[{"char":"w","startMs":108.8,"endMs":417}],"approximate":false}

@@ -4,10 +4,12 @@
 //   node src/cli.ts generate [--catalog <file>] [--cache <dir>] [--voices ana,jenny] [--only <key>]
 //   node src/cli.ts validate [--catalog <file>] [--cache <dir>] [--voices ...]
 //   node src/cli.ts package  [--catalog <file>] [--cache <dir>] [--output <dir>] [--voices ...]
-//   node src/cli.ts build    (the web build step: generate when a key is set, then package)
+//   node src/cli.ts regenerate (generate, then package: what to run after changing phonics.json)
 //
-// Only generate talks to Azure, and only for entries whose SSML or voice
-// changed since the last run. validate and package run offline.
+// Run it on your own computer with the Azure key. Only generate talks to
+// Azure, and only for entries whose SSML or voice changed since the last
+// run. validate and package run offline. The packaged files in
+// web/public/sounds are committed; builds (Vercel, CI) never call Azure.
 
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -30,9 +32,9 @@ const ROOT = path.resolve(
 
 export const DEFAULTS = {
   catalog: path.join(ROOT, 'web/src/content/phonics.json'),
-  // Vercel keeps web/.next/cache between builds, so a cache here survives
-  // redeploys and unchanged entries are not generated again.
-  cache: path.join(ROOT, 'web/.next/cache/sound-gen'),
+  // Raw Azure output, kept so unchanged entries are not generated again.
+  // Not in git.
+  cache: path.join(ROOT, 'tools/sound-gen/.cache'),
   output: path.join(ROOT, 'web/public/sounds'),
 }
 
@@ -125,23 +127,52 @@ function printProblems(problems: Problem[]): void {
     console.log(`  ${p.warning ? 'warning' : 'error'}: ${p.job}: ${p.message}`)
 }
 
+function requireCredentials(): Credentials {
+  const credentials = readCredentials()
+  if (!credentials)
+    throw new Error(
+      'no Azure credentials: write AZURE_SPEECH_KEY and AZURE_SPEECH_REGION to ~/.config/kinder-ready/azure-speech.env, or set them in the environment',
+    )
+  return credentials
+}
+
+/** Validates the cache, then writes the whole bundle (every concept, the chosen voices). */
+async function packageAll(catalog: Catalog, options: Options): Promise<void> {
+  const jobs = selectJobs(catalog, { ...options, only: undefined })
+  const report = validate(catalog, jobs, options.cache)
+  printProblems(report.problems.filter(p => p.warning))
+  const errors = report.problems.filter(p => !p.warning)
+  if (errors.length > 0) {
+    printProblems(errors)
+    throw new Error(
+      'package needs every entry generated and valid: run generate, then validate',
+    )
+  }
+  const voices = [...new Set(jobs.map(j => j.voice.id))]
+  const manifest = await packageBundle(
+    catalog,
+    jobs,
+    options.cache,
+    options.output,
+    voices,
+    console.log,
+  )
+  console.log(
+    `package: ${Object.keys(manifest.entries).length} concepts in ${voices.length} voices to ${options.output}`,
+  )
+}
+
 async function main(): Promise<void> {
   const [command, ...rest] = process.argv.slice(2)
   const options = parseArgs(rest)
   const catalog = readCatalog(options.catalog)
-  const jobs = selectJobs(catalog, options)
 
   switch (command) {
-    case 'generate': {
-      const credentials = readCredentials()
-      if (!credentials)
-        throw new Error(
-          'no Azure credentials: set AZURE_SPEECH_KEY and AZURE_SPEECH_REGION, or write them to ~/.config/kinder-ready/azure-speech.env',
-        )
-      await generate(catalog, options, credentials)
+    case 'generate':
+      await generate(catalog, options, requireCredentials())
       return
-    }
     case 'validate': {
+      const jobs = selectJobs(catalog, options)
       const report = validate(catalog, jobs, options.cache)
       printProblems(report.problems)
       const errors = report.problems.filter(p => !p.warning).length
@@ -151,80 +182,19 @@ async function main(): Promise<void> {
       if (errors > 0) process.exitCode = 1
       return
     }
-    case 'package': {
-      const report = validate(catalog, jobs, options.cache)
-      const errors = report.problems.filter(p => !p.warning)
-      if (errors.length > 0) {
-        printProblems(errors)
-        throw new Error(
-          'package needs every entry generated and valid: run generate, then validate',
-        )
-      }
-      const voices = [...new Set(jobs.map(j => j.voice.id))]
-      const manifest = await packageBundle(
-        catalog,
-        jobs,
-        options.cache,
-        options.output,
-        voices,
-        console.log,
-      )
-      console.log(
-        `package: ${Object.keys(manifest.entries).length} concepts in ${voices.length} voices to ${options.output}`,
-      )
+    case 'package':
+      await packageAll(catalog, options)
       return
-    }
-    case 'build': {
-      await build(catalog, options, jobs)
+    case 'regenerate':
+      await generate(catalog, options, requireCredentials())
+      await packageAll(catalog, options)
       return
-    }
     default:
       console.error(
-        'usage: node src/cli.ts generate|validate|package|build [options]',
+        'usage: node src/cli.ts generate|validate|package|regenerate [options]',
       )
       process.exitCode = 2
   }
-}
-
-/**
- * The web build step. With credentials (Vercel, or a local key file) it
- * generates what is missing, and every voice must then be complete. Without
- * them (GitHub CI, a fresh clone) it packages the voices already in the
- * cache, or none: the build still succeeds and the Learn page says the
- * sounds are not generated.
- */
-async function build(
-  catalog: Catalog,
-  options: Options,
-  jobs: Job[],
-): Promise<void> {
-  const credentials = readCredentials()
-  if (credentials) await generate(catalog, options, credentials)
-  const report = validate(catalog, jobs, options.cache)
-  printProblems(report.problems.filter(p => p.warning || credentials))
-  const wanted = [...new Set(jobs.map(j => j.voice.id))]
-  const missing = wanted.filter(v => !report.readyVoices.includes(v))
-  if (credentials && missing.length > 0)
-    throw new Error(`voices not complete after generate: ${missing.join(', ')}`)
-  if (report.readyVoices.length === 0) {
-    const { clearOutput } = await import('./bundle.ts')
-    clearOutput(options.output)
-    console.log(
-      'sounds: not generated. Set AZURE_SPEECH_KEY and AZURE_SPEECH_REGION to generate them (see README, "Letter sounds"). The Learn page will say the sounds are missing.',
-    )
-    return
-  }
-  const manifest = await packageBundle(
-    catalog,
-    jobs,
-    options.cache,
-    options.output,
-    report.readyVoices,
-    console.log,
-  )
-  console.log(
-    `sounds: packaged ${Object.keys(manifest.entries).length} concepts in ${report.readyVoices.join(', ')}`,
-  )
 }
 
 main().catch(error => {

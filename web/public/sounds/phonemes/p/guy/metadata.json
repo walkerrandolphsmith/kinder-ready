@@ -1,0 +1,1 @@
+{"key":"phonemes/p","kind":"phonemes","text":"p","voice":"guy","audio":"audio.mp3","mouth":"mouth.svg","durationMs":1294.125,"onsetMs":190,"firstVisemeMs":138.235,"syncOffsetMs":12,"svgTimeOffsetSec":0.3743,"visemes":[{"id":0,"offsetMs":50},{"id":21,"offsetMs":138.235},{"id":0,"offsetMs":358}],"letters":[{"char":"p","startMs":138.2,"endMs":358}],"approximate":false}

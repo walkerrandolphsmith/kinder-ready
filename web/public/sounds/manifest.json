@@ -1,0 +1,803 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-03T14:05:10.013Z",
+  "defaultVoice": "ana",
+  "voices": [
+    {
+      "id": "ana",
+      "label": "Ana",
+      "description": "Child"
+    },
+    {
+      "id": "jenny",
+      "label": "Jenny",
+      "description": "Adult, warm"
+    },
+    {
+      "id": "ava",
+      "label": "Ava",
+      "description": "Adult, bright"
+    },
+    {
+      "id": "guy",
+      "label": "Guy",
+      "description": "Adult, deep"
+    }
+  ],
+  "entries": {
+    "phonemes/a": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "letters/a": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "words/ant": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "words/apple": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "words/ax": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "phonemes/b": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "letters/b": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "words/bat": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "words/bed": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "words/bus": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "phonemes/c": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "letters/c": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "words/cat": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "words/cup": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "words/cow": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "phonemes/d": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "letters/d": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "words/dog": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "words/duck": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "words/dad": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "phonemes/e": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "letters/e": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "words/egg": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "words/elf": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "words/end": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "phonemes/f": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "letters/f": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "words/fox": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "words/fish": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "words/fan": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "phonemes/g": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "letters/g": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "words/goat": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "words/gift": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "words/gum": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "phonemes/h": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "letters/h": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "words/hat": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "words/hen": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "words/hug": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "phonemes/i": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "letters/i": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "words/in": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "words/it": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "words/igloo": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "phonemes/j": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "letters/j": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "words/jam": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "words/jet": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "words/jug": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "phonemes/k": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "letters/k": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "words/kite": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "words/king": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "words/kid": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "phonemes/l": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "letters/l": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "words/lip": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "words/log": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "words/leg": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "phonemes/m": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "letters/m": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "words/mom": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "words/map": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "words/mud": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "phonemes/n": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "letters/n": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "words/net": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "words/nut": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "words/nap": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "phonemes/o": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "letters/o": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "words/on": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "words/ox": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "words/octopus": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "phonemes/p": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "letters/p": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "words/pig": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "words/pan": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "words/pen": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "phonemes/q": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "letters/q": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "words/queen": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "words/quack": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "words/quilt": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "phonemes/r": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "letters/r": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "words/red": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "words/rat": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "words/run": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "phonemes/s": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "letters/s": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "words/sun": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "words/sock": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "words/sit": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "phonemes/t": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "letters/t": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "words/ten": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "words/tub": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "words/tent": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "phonemes/u": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "letters/u": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "words/up": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "words/us": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "words/umbrella": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "phonemes/v": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "letters/v": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "words/van": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "words/vet": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "words/vest": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "phonemes/w": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "letters/w": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "words/web": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "words/wet": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "words/wig": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "phonemes/x": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "letters/x": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "words/box": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "words/six": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "phonemes/y": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "letters/y": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "words/yes": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "words/yum": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "words/yak": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "phonemes/z": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "letters/z": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "words/zoo": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "words/zebra": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ],
+    "words/zip": [
+      "ana",
+      "jenny",
+      "ava",
+      "guy"
+    ]
+  }
+}

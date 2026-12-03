@@ -1,1 +1,0 @@
-{"key":"phonemes/m","kind":"phonemes","text":"m","voice":"ana","audio":"audio.wav","mouth":"mouth.svg","durationMs":350,"onsetMs":100,"firstVisemeMs":100,"syncOffsetMs":0,"svgTimeOffsetSec":0.4125,"visemes":[{"id":0,"offsetMs":50},{"id":21,"offsetMs":100},{"id":0,"offsetMs":250}],"letters":[{"char":"m","startMs":100,"endMs":250}],"approximate":false}

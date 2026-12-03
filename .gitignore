@@ -10,3 +10,6 @@ node_modules/
 e2e/src/downloads/
 e2e/src/screenshots/
 e2e/src/videos/
+
+# Raw Azure output for tools/sound-gen (the packaged sounds in web/public/sounds are committed)
+/tools/sound-gen/.cache/

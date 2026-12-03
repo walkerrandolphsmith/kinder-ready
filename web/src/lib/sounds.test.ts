@@ -6,7 +6,6 @@ import { describe, expect, it } from 'vitest'
 
 import {
   LETTER_SOUNDS,
-  letterKeys,
   letterSound,
   soundLabel,
   soundStartsWord,
@@ -28,12 +27,10 @@ import {
 } from './sounds'
 import { defaultSettings, migrate, SCHEMA_VERSION } from './storage'
 
-// The synthetic bundle the e2e tests serve (tools/sound-gen/test/makeFixture.ts).
-const FIXTURE = fileURLToPath(
-  new URL('../../../e2e/src/fixtures/sounds', import.meta.url),
-)
-const fixtureManifest = JSON.parse(
-  fs.readFileSync(path.join(FIXTURE, 'manifest.json'), 'utf8'),
+// The committed sound bundle (made by tools/sound-gen, served at /sounds).
+const BUNDLE = fileURLToPath(new URL('../../public/sounds', import.meta.url))
+const bundleManifest = JSON.parse(
+  fs.readFileSync(path.join(BUNDLE, 'manifest.json'), 'utf8'),
 )
 
 describe('phoneme content library', () => {
@@ -72,31 +69,48 @@ describe('phoneme content library', () => {
   })
 })
 
-describe('manifest', () => {
-  it('reads the fixture bundle', () => {
-    const manifest = parseManifest(fixtureManifest)!
-    expect(manifest.voices.map(v => v.id)).toEqual(['ana', 'jenny'])
-    expect(letterReady(manifest, letterSound('m')!)).toBe(true)
-    expect(letterReady(manifest, letterSound('b')!)).toBe(false)
-    expect(voicesForLetter(manifest, letterSound('s')!)).toEqual([
-      'ana',
-      'jenny',
-    ])
+describe('committed sound bundle', () => {
+  const manifest = parseManifest(bundleManifest)!
+
+  it('has every voice of the content library, with Ana as the default', () => {
+    expect(manifest.voices.map(v => v.id)).toEqual([...VOICE_IDS])
+    expect(manifest.defaultVoice).toBe('ana')
   })
 
-  it('has every file the manifest lists', () => {
-    const manifest = parseManifest(fixtureManifest)!
+  // Fails after a letter or word is added to phonics.json until the sounds
+  // are made again (README, "Letter sounds").
+  it('has the sound, name and words of every letter in every voice', () => {
+    for (const sound of LETTER_SOUNDS) {
+      expect(letterReady(manifest, sound)).toBe(true)
+      expect(voicesForLetter(manifest, sound)).toEqual([...VOICE_IDS])
+    }
+  })
+
+  it('has every file the manifest lists, timed letter by letter', () => {
     for (const [key, voices] of Object.entries(manifest.entries))
       for (const voice of voices) {
-        const dir = path.join(FIXTURE, key, voice)
+        const dir = path.join(BUNDLE, key, voice)
         const meta = JSON.parse(
           fs.readFileSync(path.join(dir, 'metadata.json'), 'utf8'),
         )
         expect(fs.existsSync(path.join(dir, meta.audio))).toBe(true)
         expect(fs.existsSync(path.join(dir, meta.mouth))).toBe(true)
+        expect(meta.letters.map((l: { char: string }) => l.char).join('')).toBe(
+          meta.text,
+        )
+        expect(meta.syncOffsetMs).toBeGreaterThanOrEqual(0)
       }
-    for (const key of letterKeys(letterSound('m')!))
-      expect(manifest.entries[key]).toBeDefined()
+  })
+
+  it('holds back the mouth of a voice whose audio starts late', () => {
+    const offset = (voice: string) =>
+      JSON.parse(
+        fs.readFileSync(
+          path.join(BUNDLE, 'words/sun', voice, 'metadata.json'),
+          'utf8',
+        ),
+      ).syncOffsetMs
+    expect(offset('ava')).toBeGreaterThan(offset('ana') + 25)
   })
 
   it('rejects data that is not a manifest', () => {

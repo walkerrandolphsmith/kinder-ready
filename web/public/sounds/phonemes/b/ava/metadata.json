@@ -1,0 +1,1 @@
+{"key":"phonemes/b","kind":"phonemes","text":"b","voice":"ava","audio":"audio.mp3","mouth":"mouth.svg","durationMs":602.9583,"onsetMs":205,"firstVisemeMs":123.529,"syncOffsetMs":41,"svgTimeOffsetSec":0.389,"visemes":[{"id":0,"offsetMs":50},{"id":21,"offsetMs":123.529},{"id":0,"offsetMs":226}],"letters":[{"char":"b","startMs":123.5,"endMs":226}],"approximate":false}

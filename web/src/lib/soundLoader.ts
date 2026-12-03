@@ -13,13 +13,13 @@ import {
 
 /**
  * Fetches the sound bundle from /sounds. Each file is fetched once per page
- * load and shared. Nothing here needs a server or a key: the files are
- * static.
+ * load and shared. The files are static and committed with the app, so this
+ * needs no server and no key.
  */
 
 export type ManifestState =
   | { status: 'loading' }
-  | { status: 'missing' }
+  | { status: 'error' }
   | { status: 'ready'; manifest: SoundManifest }
 
 let manifestPromise: Promise<SoundManifest | null> | null = null
@@ -40,9 +40,7 @@ export function useSoundManifest(): ManifestState {
     let live = true
     loadManifest().then(manifest => {
       if (live)
-        setState(
-          manifest ? { status: 'ready', manifest } : { status: 'missing' },
-        )
+        setState(manifest ? { status: 'ready', manifest } : { status: 'error' })
     })
     return () => {
       live = false

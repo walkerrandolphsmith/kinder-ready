@@ -1,0 +1,1 @@
+{"key":"letters/e","kind":"letters","text":"e","voice":"guy","audio":"audio.mp3","mouth":"mouth.svg","durationMs":1426.5,"onsetMs":160,"firstVisemeMs":138.235,"syncOffsetMs":0,"svgTimeOffsetSec":0.3743,"visemes":[{"id":0,"offsetMs":50},{"id":6,"offsetMs":138.235},{"id":0,"offsetMs":520}],"letters":[{"char":"e","startMs":138.2,"endMs":520}],"approximate":false}

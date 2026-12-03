@@ -189,7 +189,7 @@ export async function packageBundle(
   )
   const manifest: Manifest = {
     version: 1,
-    generatedAt: new Date().toISOString(),
+    generatedAt: '',
     defaultVoice: voices.includes(catalog.defaultVoice)
       ? catalog.defaultVoice
       : (voices[0] ?? catalog.defaultVoice),
@@ -262,6 +262,13 @@ export async function packageBundle(
     fs.writeFileSync(path.join(dest, 'metadata.json'), JSON.stringify(metadata))
     ;(manifest.entries[job.key] ??= []).push(job.voice.id)
   }
+  // The newest entry's date, not today's, so repackaging the same entries
+  // leaves the committed manifest unchanged.
+  manifest.generatedAt = measured.reduce(
+    (latest, m) =>
+      m.events.generatedAt > latest ? m.events.generatedAt : latest,
+    '',
+  )
   fs.writeFileSync(
     path.join(output, 'manifest.json'),
     JSON.stringify(manifest, null, 2),
