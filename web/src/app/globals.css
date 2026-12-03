@@ -1,0 +1,147 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans:
+    var(--font-andika), ui-rounded, 'Trebuchet MS', system-ui, sans-serif;
+
+  --color-ink: #111827;
+  --color-paper: #fffaf2;
+  --color-muted: #4b5563;
+  --color-brand-50: #eef4ff;
+  --color-brand-100: #dbe6fe;
+  --color-brand-600: #2f5bd3;
+  --color-brand-700: #2449ad;
+  --color-correct: #15803d;
+  --color-correct-dark: #116631;
+  --color-incorrect: #b91c1c;
+  --color-incorrect-dark: #941616;
+
+  /* Mastery status colors for the progress grid. Each pairs with dark ink
+     for at least 4.5:1 contrast, and each status also has a symbol, so
+     color is never the only signal. */
+  --color-status-mastered: #86efac;
+  --color-status-learning: #fde68a;
+  --color-status-needs-work: #fca5a5;
+  --color-status-new: #e5e7eb;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+/* The card stage: card content sizes itself from the stage, so it fills the
+   screen in portrait and landscape without scrolling. */
+.stage {
+  container-type: size;
+}
+
+.glyph {
+  font-weight: 400;
+  line-height: 1;
+  color: var(--color-ink);
+}
+
+/* The card fonts (see src/content/fonts.ts): regular or medium weight,
+   upright. */
+.card-font-andika {
+  font-family: var(--font-andika), sans-serif;
+  font-weight: 400;
+}
+
+.card-font-atkinson {
+  font-family: var(--font-atkinson), sans-serif;
+  font-weight: 400;
+}
+
+.card-font-literata {
+  font-family: var(--font-literata), serif;
+  font-weight: 500;
+}
+
+.glyph-single {
+  font-size: min(72cqh, 60cqw);
+}
+
+.glyph-pair {
+  font-size: min(64cqh, 36cqw);
+}
+
+.glyph-number {
+  font-size: min(70cqh, 42cqw);
+}
+
+/* --len is the word's length. Andika letters are about half an em wide. */
+.glyph-word {
+  font-size: min(42cqh, calc(150cqw / max(var(--len), 3)));
+}
+
+.glyph-word-with-picture {
+  font-size: min(30cqh, calc(130cqw / max(var(--len), 3)));
+}
+
+.letter-picture {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4cqmin;
+}
+
+.letter-picture .glyph {
+  font-size: min(40cqh, 34cqw);
+}
+
+.letter-picture .picture {
+  font-size: min(32cqh, 40cqw);
+  line-height: 1;
+}
+
+@container (aspect-ratio > 1.2) {
+  .letter-picture {
+    flex-direction: row;
+    gap: 8cqmin;
+  }
+
+  .letter-picture .glyph {
+    font-size: min(60cqh, 30cqw);
+  }
+
+  .letter-picture .picture {
+    font-size: min(50cqh, 26cqw);
+  }
+}
+
+.emoji {
+  font-family:
+    'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+  line-height: 1;
+}
+
+/* Tailwind's preflight removes the default focus outline on some elements. */
+:focus-visible {
+  outline: 4px solid var(--color-brand-600);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card-enter {
+    animation: card-enter 160ms ease-out;
+  }
+}
+
+@keyframes card-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

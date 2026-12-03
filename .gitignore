@@ -1,0 +1,12 @@
+node_modules/
+.DS_Store
+
+# Yarn 3: commit the release so `yarn` works without Corepack (as on Vercel),
+# but not the package cache.
+.yarn/*
+!.yarn/releases
+
+# Cypress output
+e2e/src/downloads/
+e2e/src/screenshots/
+e2e/src/videos/
