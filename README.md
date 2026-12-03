@@ -208,4 +208,4 @@ The repository has no `vercel.json`. Import the repository in the Vercel dashboa
 
 - Profiles for more than one child.
 - An offline service worker.
-- Audio examples in Backstage, once the letter-sound recordings are in the app.
+- Audio examples in Backstage, using the Learn letter-sound recordings.
