@@ -5,6 +5,8 @@
  * that item, and accuracy is also broken down by variant.
  */
 
+import { SHAPES } from './shapes'
+
 export const CATEGORIES = [
   'letters',
   'numbers',
@@ -45,7 +47,11 @@ export const CATEGORY_INFO: Record<Category, CategoryInfo> = {
     description: 'Count 1–20 objects',
     emoji: '🍎',
   },
-  shapes: { label: 'Shapes', description: 'Eight common shapes', emoji: '🔺' },
+  shapes: {
+    label: 'Shapes',
+    description: `${SHAPES.length} common shapes`,
+    emoji: '🔺',
+  },
   sight: {
     label: 'Sight words',
     description: 'Dolch pre-primer and primer words',
