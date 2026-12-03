@@ -20,7 +20,7 @@ import type { FlowKind } from './storage'
  *    weigh more, so they come up more often. Mastered items still come up
  *    now and then, so they stay fresh.
  * 3. A category is picked by the mean weight of its items (so 26 letters do
- *    not crowd out 8 shapes), then an item within it by weight. The item just
+ *    not crowd out 12 shapes), then an item within it by weight. The item just
  *    shown is never picked twice in a row.
  * 4. A card style is picked at random from the enabled styles that can show
  *    that item.

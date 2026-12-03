@@ -52,10 +52,7 @@ export function SessionSummary({
                 <strong>{m.card.answer}</strong>{' '}
                 <span className="text-muted">
                   · {CATEGORY_INFO[m.card.category].label},{' '}
-                  {variantInfo(
-                    m.card.category,
-                    m.card.variant,
-                  ).label.toLowerCase()}
+                  {variantInfo(m.card.category, m.card.variant).label}
                 </span>
               </li>
             ))}

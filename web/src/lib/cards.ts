@@ -7,6 +7,9 @@ import {
   SHAPE_COLORS,
   SHAPE_LABELS,
   SHAPE_MAX_ROTATION,
+  SHAPE_SCALE,
+  TRIANGLE_FORMS,
+  type TriangleForm,
 } from '@/content/shapes'
 import { SIGHT_WORDS } from '@/content/sightWords'
 
@@ -41,7 +44,15 @@ export type CardContent =
       columns: number
       rows: number
     }
-  | { kind: 'shape'; shape: Shape; color: string; turn: number; scale: number }
+  | {
+      kind: 'shape'
+      shape: Shape
+      color: string
+      turn: number
+      scale: number
+      /** Triangles only: which kind of triangle is drawn. */
+      form?: TriangleForm
+    }
   | { kind: 'word'; word: string; picture?: string }
 
 /** One card as shown: an item, the style it is shown in, and the look. */
@@ -51,7 +62,7 @@ export type Card = {
   itemId: string
   category: Category
   variant: Variant
-  /** What the child should say. Hidden until the parent holds "Peek". */
+  /** What the child should say. Hidden until the parent peeks from the menu. */
   answer: string
   /** The small prompt for the parent. */
   cue: string
@@ -138,7 +149,8 @@ function content(item: Item, variant: Variant, rng: Rng): CardContent {
         shape,
         color: pick(rng, SHAPE_COLORS),
         turn: Math.round((rng() * 2 - 1) * max),
-        scale: 0.6 + rng() * 0.4,
+        scale: SHAPE_SCALE.min + rng() * (SHAPE_SCALE.max - SHAPE_SCALE.min),
+        ...(shape === 'triangle' ? { form: pick(rng, TRIANGLE_FORMS) } : {}),
       }
     }
     case 'sight': {

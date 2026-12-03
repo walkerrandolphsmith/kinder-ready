@@ -1,6 +1,6 @@
 # kinder-ready
 
-Kinder Ready is a flash-card app for kindergarten entrance exam practice. A parent holds a tablet facing the child, the child answers out loud, and the parent taps **Correct**, **Incorrect** or **Skip**. The app tracks which letters, numbers, counts, shapes and sight words the child knows and which need more practice.
+Kinder Ready is a flash-card app for kindergarten entrance exam practice. A parent holds a tablet facing the child, the child answers out loud, and the parent taps **Correct** or **Incorrect**. The app tracks which letters, numbers, counts, shapes and sight words the child knows and which need more practice.
 
 There is no backend and there are no accounts. All data stays in the browser's localStorage, and the site is a static export, so hosting costs nothing.
 
@@ -35,8 +35,10 @@ yarn workspace web dev
 | Letters     | A–Z                                                        | Upper and lower together (Aa), uppercase only, lowercase only, letter with a picture |
 | Numbers     | 0–20                                                       | Numeral, fingers on drawn hands (0–10), a row of like items (1–10)          |
 | Counting    | 1–20 objects                                               | Scattered, in rows of five                                                  |
-| Shapes      | circle, square, triangle, rectangle, oval, star, heart, diamond | Size, color and turn vary, so the child learns the shape and not one picture |
+| Shapes      | circle, square, triangle, rectangle, oval, star, heart, diamond, pentagon, trapezoid, hexagon, octagon | Size, color and turn vary, so the child learns the shape and not one picture. A triangle card shows an equilateral, isosceles or scalene triangle at random |
 | Sight words | 50 words: the Dolch pre-primer list plus 10 primer words   | Word alone, word with a picture (only for words a picture can show)        |
+
+The triangle stays one tracked item, so its mastery is not split by form.
 
 Letters, numerals and sight words rotate among three legible fonts: Andika and Atkinson Hyperlegible (sans serif) and Literata (serif). They cover both the single-story and double-story "a". `web/src/content/fonts.ts` explains the choice. Under **Card styles**, **Font** keeps the mix (the default) or pins every one of these cards to one font. Each option shows a sample in its own font, and the choice is saved with the other settings.
 
@@ -48,7 +50,11 @@ The content is in `web/src/content`. `letterPictures.ts` maps each letter to its
 - **Mix everything**: random cards from all five categories.
 - **Focus on tricky ones**: random cards from items marked "learning" or "needs work". With fewer than 3 such items, the session mixes all categories and says so.
 
-Each card style can be turned off under **Card styles** on the setup screen. The styles that stay on are mixed at random.
+**Card styles** is always open on the setup screen, with one large tile per style for each selected category. Each tile shows a small preview of its style and a check mark when it is on. Tap a tile to turn the style on or off; each category keeps at least one. The styles that stay on are mixed at random.
+
+### During a session
+
+Only **Incorrect** (left) and **Correct** (right) sit under the card, with an empty gap between them so a mis-tap is unlikely. **More**, in the top-right corner, opens a menu with the card actions (**Skip this card**, **Peek at the answer**, **Undo last mark**) and, below a divider, **End session**. Ending asks first once any card is marked. The menu closes after an action, or with its close button, Escape, or a tap outside it.
 
 ### How cards are picked
 

@@ -4,6 +4,8 @@ import { CARD_FONT_LABELS, CARD_FONTS } from '@/content/fonts'
 import type { FontChoice } from '@/lib/storage'
 import { updateSettings } from '@/lib/store'
 
+import { CheckBadge, tileClass } from './Tile'
+
 const OPTIONS: { choice: FontChoice; label: string; fontClass: string }[] = [
   { choice: 'mix', label: 'Mix fonts', fontClass: '' },
   ...CARD_FONTS.map(font => ({
@@ -40,13 +42,10 @@ export function FontPicker({ value }: { value: FontChoice }) {
               role="radio"
               aria-checked={selected}
               onClick={() => updateSettings({ font: choice })}
-              className={`flex min-h-20 flex-col items-start justify-center rounded-2xl border-4 px-4 py-2 text-left ${
-                selected
-                  ? 'border-brand-600 bg-brand-50'
-                  : 'border-gray-200 bg-white hover:border-brand-100'
-              }`}
+              className={`${tileClass(selected)} flex min-h-24 flex-col items-start justify-center pr-11`}
               data-test={`font-${choice}`}
             >
+              <CheckBadge selected={selected} />
               {choice === 'mix' ? (
                 <span
                   className="flex gap-3 text-3xl leading-tight"

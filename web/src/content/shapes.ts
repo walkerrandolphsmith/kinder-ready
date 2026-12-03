@@ -7,6 +7,10 @@ export const SHAPES = [
   'star',
   'heart',
   'diamond',
+  'pentagon',
+  'trapezoid',
+  'hexagon',
+  'octagon',
 ] as const
 
 export type Shape = (typeof SHAPES)[number]
@@ -20,7 +24,19 @@ export const SHAPE_LABELS: Record<Shape, string> = {
   star: 'star',
   heart: 'heart',
   diamond: 'diamond (rhombus)',
+  pentagon: 'pentagon',
+  trapezoid: 'trapezoid',
+  hexagon: 'hexagon',
+  octagon: 'octagon',
 }
+
+/**
+ * A triangle card shows one of these at random, so the child learns that all
+ * three are triangles. They stay one tracked item.
+ */
+export const TRIANGLE_FORMS = ['equilateral', 'isosceles', 'scalene'] as const
+
+export type TriangleForm = (typeof TRIANGLE_FORMS)[number]
 
 /**
  * The largest turn, in degrees either way, for each shape. A square turned
@@ -36,7 +52,14 @@ export const SHAPE_MAX_ROTATION: Record<Shape, number> = {
   star: 30,
   heart: 15,
   diamond: 5,
+  pentagon: 36,
+  trapezoid: 15,
+  hexagon: 30,
+  octagon: 22,
 }
+
+/** The range a shape card's size is drawn from, as a scale of full size. */
+export const SHAPE_SCALE = { min: 0.6, max: 1 } as const
 
 /** Fill colors with strong contrast on the white card. */
 export const SHAPE_COLORS = [

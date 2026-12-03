@@ -75,6 +75,7 @@ function CardContentView({ card }: { card: Card }) {
           color={c.color}
           turn={c.turn}
           scale={c.scale}
+          {...(c.form ? { form: c.form } : {})}
         />
       )
     case 'word':

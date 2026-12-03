@@ -93,7 +93,7 @@ export function SettingsView() {
             Export (download JSON)
           </button>
           <label
-            className={`${buttonClass} flex cursor-pointer items-center border-4 border-brand-600 text-brand-700 hover:bg-brand-50`}
+            className={`${buttonClass} flex items-center border-4 border-brand-600 text-brand-700 hover:bg-brand-50`}
           >
             Import…
             <input

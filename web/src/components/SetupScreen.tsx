@@ -16,6 +16,8 @@ import { type FlowKind, SESSION_LENGTHS, type Settings } from '@/lib/storage'
 import { updateSettings, useStore } from '@/lib/store'
 
 import { FontPicker } from './FontPicker'
+import { CheckBadge, tileClass } from './Tile'
+import { VariantPreview } from './VariantPreview'
 
 const FLOW_OPTIONS: {
   kind: FlowKind
@@ -43,18 +45,13 @@ const FLOW_OPTIONS: {
   },
 ]
 
+/** Categories whose cards are text, so the font choice applies to them. */
+const FONT_CATEGORIES: readonly Category[] = ['letters', 'numbers', 'sight']
+
 export function flowFromSettings(settings: Settings): Flow {
   if (settings.flow === 'categories')
     return { kind: 'categories', categories: settings.categories }
   return { kind: settings.flow }
-}
-
-function choiceClass(selected: boolean) {
-  return `rounded-3xl border-4 p-4 text-left transition-colors ${
-    selected
-      ? 'border-brand-600 bg-brand-50'
-      : 'border-transparent bg-white hover:border-brand-100'
-  } shadow-sm`
 }
 
 export function SetupScreen({ onStart }: { onStart: (pool: Pool) => void }) {
@@ -93,6 +90,7 @@ export function SetupScreen({ onStart }: { onStart: (pool: Pool) => void }) {
     })
   }
 
+  // Styles show only for the categories this session can use.
   const styleCategories =
     settings.flow === 'categories' ? settings.categories : CATEGORIES
 
@@ -118,9 +116,10 @@ export function SetupScreen({ onStart }: { onStart: (pool: Pool) => void }) {
                 role="radio"
                 aria-checked={selected}
                 onClick={() => updateSettings({ flow: option.kind })}
-                className={`${choiceClass(selected)} flex flex-col justify-start`}
+                className={`${tileClass(selected)} flex min-h-16 flex-col justify-start pr-12`}
                 data-test={`flow-${option.kind}`}
               >
+                <CheckBadge selected={selected} />
                 <span className="flex items-center gap-2 text-xl font-bold">
                   <span aria-hidden="true" className="emoji text-2xl">
                     {option.emoji}
@@ -146,9 +145,10 @@ export function SetupScreen({ onStart }: { onStart: (pool: Pool) => void }) {
                   type="button"
                   aria-pressed={selected}
                   onClick={() => toggleCategory(category)}
-                  className={`${choiceClass(selected)} flex min-h-28 flex-col items-start`}
+                  className={`${tileClass(selected)} flex min-h-28 flex-col items-start pr-10`}
                   data-test={`category-${category}`}
                 >
+                  <CheckBadge selected={selected} />
                   <span aria-hidden="true" className="emoji text-3xl">
                     {info.emoji}
                   </span>
@@ -187,57 +187,75 @@ export function SetupScreen({ onStart }: { onStart: (pool: Pool) => void }) {
               role="radio"
               aria-checked={settings.sessionLength === n}
               onClick={() => updateSettings({ sessionLength: n })}
-              className={`${choiceClass(settings.sessionLength === n)} min-w-24 text-center text-2xl font-bold`}
+              className={`${tileClass(settings.sessionLength === n)} min-h-16 min-w-28 pr-10 text-center text-2xl font-bold`}
               data-test={`length-${n}`}
             >
+              <CheckBadge selected={settings.sessionLength === n} />
               {n}
             </button>
           ))}
         </div>
       </section>
 
-      <details
-        className="rounded-3xl bg-white p-4 shadow-sm"
+      <section
+        aria-labelledby="styles-heading"
+        className="flex flex-col gap-1"
         data-test="card-styles"
       >
-        <summary className="cursor-pointer text-xl font-bold">
-          Card styles{' '}
+        <h2 id="styles-heading" className="text-xl font-bold">
+          3. Card styles{' '}
           <span className="text-base font-normal text-muted">
             (all on by default, mixed at random)
           </span>
-        </summary>
-        <div className="mt-4 grid gap-5 sm:grid-cols-2">
+        </h2>
+        <p className="text-base text-muted">
+          Tap a style to turn it on or off. Each category keeps at least one.
+        </p>
+        <div className="mt-3 flex flex-col gap-5">
           {styleCategories.map(category => (
             <fieldset key={category}>
               <legend className="text-lg font-bold">
                 {CATEGORY_INFO[category].label}
               </legend>
-              {(VARIANTS[category] as readonly Variant[]).map(variant => {
-                const checked = settings.variants[category].includes(variant)
-                const onlyOne =
-                  checked && settings.variants[category].length === 1
-                return (
-                  <label
-                    key={variant}
-                    className="flex min-h-11 cursor-pointer items-center gap-3 text-base"
-                  >
-                    <input
-                      type="checkbox"
-                      className="h-6 w-6 accent-brand-600"
-                      checked={checked}
-                      disabled={onlyOne}
-                      onChange={() => toggleVariant(category, variant)}
+              <div className="mt-2 grid grid-cols-2 gap-3 lg:grid-cols-4">
+                {(VARIANTS[category] as readonly Variant[]).map(variant => {
+                  const checked = settings.variants[category].includes(variant)
+                  const onlyOne =
+                    checked && settings.variants[category].length === 1
+                  return (
+                    <button
+                      key={variant}
+                      type="button"
+                      role="checkbox"
+                      aria-checked={checked}
+                      aria-disabled={onlyOne || undefined}
+                      title={
+                        onlyOne
+                          ? 'Each category keeps at least one style'
+                          : undefined
+                      }
+                      onClick={() => toggleVariant(category, variant)}
+                      className={`${tileClass(checked)} flex min-h-28 flex-col items-start justify-between gap-3 pr-11`}
                       data-test={`variant-${category}-${variant}`}
-                    />
-                    {variantInfo(category, variant).label}
-                  </label>
-                )
-              })}
+                    >
+                      <CheckBadge selected={checked} />
+                      <span className="flex min-h-12 items-center">
+                        <VariantPreview category={category} variant={variant} />
+                      </span>
+                      <span className="text-base font-bold">
+                        {variantInfo(category, variant).label}
+                      </span>
+                    </button>
+                  )
+                })}
+              </div>
             </fieldset>
           ))}
         </div>
-        <FontPicker value={settings.font} />
-      </details>
+        {styleCategories.some(c => FONT_CATEGORIES.includes(c)) ? (
+          <FontPicker value={settings.font} />
+        ) : null}
+      </section>
 
       <div
         className="sticky bottom-0 -mx-4 flex flex-wrap items-center gap-4 bg-paper/95 px-4 py-3 backdrop-blur"
