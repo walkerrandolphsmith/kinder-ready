@@ -19,9 +19,12 @@ function drawCard(
   enabled: EnabledVariants,
   lastItemId: string | undefined,
 ): Card {
-  const stats = itemStats(getState().data.attempts)
+  const { attempts, settings } = getState().data
+  const stats = itemStats(attempts)
   const item = pickNextItem(pool, stats, lastItemId, Math.random)
-  return makeCard(item, pickVariant(item, enabled, Math.random), Math.random)
+  return makeCard(item, pickVariant(item, enabled, Math.random), Math.random, {
+    font: settings.font,
+  })
 }
 
 /**

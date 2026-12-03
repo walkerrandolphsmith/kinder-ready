@@ -61,6 +61,7 @@ function sampleData(): AppData {
     },
   ]
   data.settings.variants.letters = ['upper', 'lower']
+  data.settings.font = 'literata'
   return data
 }
 
@@ -167,6 +168,17 @@ describe('migrate', () => {
     expect(kept?.font).toBe('andika')
     expect(dropped).toBeDefined()
     expect(dropped && 'font' in dropped).toBe(false)
+  })
+
+  it('keeps a pinned font and defaults a missing or unknown one to mix', () => {
+    const base = { version: 1, attempts: [], sessions: [] }
+    expect(
+      migrate({ ...base, settings: { font: 'atkinson' } }).settings.font,
+    ).toBe('atkinson')
+    expect(migrate({ ...base, settings: {} }).settings.font).toBe('mix')
+    expect(
+      migrate({ ...base, settings: { font: 'papyrus' } }).settings.font,
+    ).toBe('mix')
   })
 
   it('drops invalid records and fills missing settings', () => {

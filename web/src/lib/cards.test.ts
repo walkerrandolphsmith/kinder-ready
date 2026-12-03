@@ -100,3 +100,43 @@ describe('card fonts', () => {
     expect(makeCard(item('counting:9'), 'rows', rng).font).toBeUndefined()
   })
 })
+
+describe('pinned card font', () => {
+  it('uses the pinned font on every letter, numeral and word card', () => {
+    const rng = seededRng(11)
+    for (const font of CARD_FONTS)
+      for (const [id, variant] of [
+        ['letters:G', 'lower'],
+        ['letters:B', 'picture'],
+        ['numbers:17', 'numeral'],
+        ['sight:yellow', 'picture'],
+      ] as const)
+        for (let i = 0; i < 30; i++)
+          expect(makeCard(item(id), variant, rng, { font }).font).toBe(font)
+  })
+
+  it('still mixes every font with "mix"', () => {
+    const rng = seededRng(12)
+    const fonts = new Set(
+      Array.from(
+        { length: 60 },
+        () => makeCard(item('letters:R'), 'upper', rng, { font: 'mix' }).font,
+      ),
+    )
+    expect([...fonts].sort()).toEqual([...CARD_FONTS].sort())
+  })
+
+  it('gives picture-only cards no font even when pinned', () => {
+    const rng = seededRng(13)
+    const opts = { font: 'literata' } as const
+    expect(
+      makeCard(item('shapes:oval'), 'shape', rng, opts).font,
+    ).toBeUndefined()
+    expect(
+      makeCard(item('numbers:6'), 'fingers', rng, opts).font,
+    ).toBeUndefined()
+    expect(
+      makeCard(item('counting:14'), 'scattered', rng, opts).font,
+    ).toBeUndefined()
+  })
+})

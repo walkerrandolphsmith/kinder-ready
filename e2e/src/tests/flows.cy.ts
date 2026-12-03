@@ -29,6 +29,30 @@ describe('practice flows', () => {
     })
   })
 
+  it('pins every text card to the chosen font and remembers it', () => {
+    cy.visitApp('/')
+    cy.get('[data-test=category-letters]').should('have.attr', 'aria-pressed', 'true')
+    cy.get('[data-test=category-sight]').click()
+    cy.get('[data-test=card-styles] summary').click()
+    cy.get('[data-test=font-mix]').should('have.attr', 'aria-checked', 'true')
+    cy.get('[data-test=font-literata]').click()
+    cy.get('[data-test=font-literata]').should('have.attr', 'aria-checked', 'true')
+
+    cy.reload()
+    cy.get('[data-loaded="true"]').should('exist')
+    cy.get('[data-test=card-styles] summary').click()
+    cy.get('[data-test=font-literata]').should('have.attr', 'aria-checked', 'true')
+    cy.get('[data-test=font-mix]').should('have.attr', 'aria-checked', 'false')
+
+    // Shapes are off, and letters and sight words are always text cards.
+    cy.get('[data-test=length-20]').click()
+    cy.get('[data-test=start]').click()
+    for (let i = 0; i < 15; i++) {
+      cy.get('[data-test=card]').should('have.attr', 'data-font', 'literata')
+      cy.get('[data-test=mark-skip]').click()
+    }
+  })
+
   it('uses only the enabled card styles', () => {
     cy.visitApp('/')
     cy.get('[data-test=category-letters]').click()

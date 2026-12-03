@@ -170,8 +170,19 @@ function answerFor(item: Item, c: CardContent): string {
   }
 }
 
-export function makeCard(item: Item, variant: Variant, rng: Rng): Card {
+export type CardOptions = {
+  /** 'mix' (the default) picks a card font at random; a font id pins it. */
+  font?: 'mix' | CardFont
+}
+
+export function makeCard(
+  item: Item,
+  variant: Variant,
+  rng: Rng,
+  options: CardOptions = {},
+): Card {
   const c = content(item, variant, rng)
+  const choice = options.font ?? 'mix'
   return {
     id: newId(),
     itemId: item.id,
@@ -180,6 +191,8 @@ export function makeCard(item: Item, variant: Variant, rng: Rng): Card {
     answer: answerFor(item, c),
     cue: variantInfo(item.category, variant).cue,
     content: c,
-    ...(TEXT_KINDS.has(c.kind) ? { font: pick(rng, CARD_FONTS) } : {}),
+    ...(TEXT_KINDS.has(c.kind)
+      ? { font: choice === 'mix' ? pick(rng, CARD_FONTS) : choice }
+      : {}),
   }
 }

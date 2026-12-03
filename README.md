@@ -38,7 +38,7 @@ yarn workspace web dev
 | Shapes      | circle, square, triangle, rectangle, oval, star, heart, diamond | Size, color and turn vary, so the child learns the shape and not one picture |
 | Sight words | 50 words: the Dolch pre-primer list plus 10 primer words   | Word alone, word with a picture (only for words a picture can show)        |
 
-Letters, numerals and sight words rotate among three legible fonts: Andika and Atkinson Hyperlegible (sans serif) and Literata (serif). They cover both the single-story and double-story "a". `web/src/content/fonts.ts` explains the choice.
+Letters, numerals and sight words rotate among three legible fonts: Andika and Atkinson Hyperlegible (sans serif) and Literata (serif). They cover both the single-story and double-story "a". `web/src/content/fonts.ts` explains the choice. Under **Card styles**, **Font** keeps the mix (the default) or pins every one of these cards to one font. Each option shows a sample in its own font, and the choice is saved with the other settings.
 
 The content is in `web/src/content`. `letterPictures.ts` maps each letter to its picture word and emoji, and says why Q and X have no picture.
 

@@ -52,11 +52,20 @@ export type SessionRecord = {
 
 export const SESSION_LENGTHS = [10, 20, 30] as const
 
+/** 'mix' rotates among the card fonts; a font id pins every text card to it. */
+export type FontChoice = 'mix' | CardFont
+
+export function isFontChoice(value: unknown): value is FontChoice {
+  return value === 'mix' || isCardFont(value)
+}
+
 export type Settings = {
   sessionLength: number
   flow: FlowKind
   categories: Category[]
   variants: EnabledVariants
+  /** Font for letter, numeral and sight word cards. */
+  font: FontChoice
 }
 
 export type AppData = {
@@ -72,6 +81,7 @@ export function defaultSettings(): Settings {
     flow: 'categories',
     categories: ['letters'],
     variants: defaultEnabledVariants(),
+    font: 'mix',
   }
 }
 
@@ -207,6 +217,7 @@ function normalizeSettings(value: unknown): Settings {
       : defaults.flow,
     categories,
     variants,
+    font: isFontChoice(value.font) ? value.font : defaults.font,
   }
 }
 

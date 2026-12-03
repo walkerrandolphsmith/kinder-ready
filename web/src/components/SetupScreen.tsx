@@ -15,6 +15,8 @@ import { itemStats } from '@/lib/stats'
 import { type FlowKind, SESSION_LENGTHS, type Settings } from '@/lib/storage'
 import { updateSettings, useStore } from '@/lib/store'
 
+import { FontPicker } from './FontPicker'
+
 const FLOW_OPTIONS: {
   kind: FlowKind
   title: string
@@ -234,6 +236,7 @@ export function SetupScreen({ onStart }: { onStart: (pool: Pool) => void }) {
             </fieldset>
           ))}
         </div>
+        <FontPicker value={settings.font} />
       </details>
 
       <div
