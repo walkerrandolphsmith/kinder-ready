@@ -7,11 +7,12 @@ import { useStore } from '@/lib/store'
 
 const LINKS = [
   { href: '/', label: 'Practice' },
+  { href: '/learn/', label: 'Learn' },
   { href: '/progress/', label: 'Progress' },
   { href: '/settings/', label: 'Settings' },
 ]
 
-/** The parent-facing pages: practice setup, progress and settings. */
+/** The parent-facing pages: practice setup, Learn, progress and settings. */
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
   return (

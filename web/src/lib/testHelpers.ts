@@ -17,6 +17,7 @@ export function attempt(
     counting: 'rows',
     shapes: 'shape',
     sight: 'word',
+    sounds: 'repeat',
   }
   return {
     id: `a${counter}-${key}`,

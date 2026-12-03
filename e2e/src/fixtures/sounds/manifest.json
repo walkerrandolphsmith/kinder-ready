@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "generatedAt": "2026-01-01T00:00:00.000Z",
+  "defaultVoice": "ana",
+  "voices": [
+    {
+      "id": "ana",
+      "label": "Ana",
+      "description": "Child"
+    },
+    {
+      "id": "jenny",
+      "label": "Jenny",
+      "description": "Adult, warm"
+    }
+  ],
+  "entries": {
+    "phonemes/m": [
+      "ana",
+      "jenny"
+    ],
+    "letters/m": [
+      "ana",
+      "jenny"
+    ],
+    "words/mom": [
+      "ana",
+      "jenny"
+    ],
+    "words/map": [
+      "ana",
+      "jenny"
+    ],
+    "words/mud": [
+      "ana",
+      "jenny"
+    ],
+    "phonemes/s": [
+      "ana",
+      "jenny"
+    ],
+    "letters/s": [
+      "ana",
+      "jenny"
+    ],
+    "words/sun": [
+      "ana",
+      "jenny"
+    ],
+    "words/sock": [
+      "ana",
+      "jenny"
+    ],
+    "words/sit": [
+      "ana",
+      "jenny"
+    ]
+  }
+}
