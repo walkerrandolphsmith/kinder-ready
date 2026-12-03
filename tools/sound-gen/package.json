@@ -13,8 +13,7 @@
     "validate": "node src/cli.ts validate",
     "package": "node src/cli.ts package",
     "typecheck": "tsc --noEmit",
-    "test": "node --test 'test/**/*.test.ts'",
-    "regenerate": "node src/cli.ts regenerate"
+    "test": "node --test 'test/**/*.test.ts'"
   },
   "dependencies": {
     "microsoft-cognitiveservices-speech-sdk": "^1.53.0",

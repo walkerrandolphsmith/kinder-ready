@@ -1,15 +1,16 @@
 #!/usr/bin/env node
 // Kinder Ready sound generator. Runs with Node 26 type stripping.
 //
-//   node src/cli.ts generate [--catalog <file>] [--cache <dir>] [--voices ana,jenny] [--only <key>]
+//   node src/cli.ts generate [--catalog <file>] [--cache <dir>] [--voices ana,jenny]
 //   node src/cli.ts validate [--catalog <file>] [--cache <dir>] [--voices ...]
-//   node src/cli.ts package  [--catalog <file>] [--cache <dir>] [--output <dir>] [--voices ...]
-//   node src/cli.ts regenerate (generate, then package: what to run after changing phonics.json)
+//   node src/cli.ts package  [--catalog <file>] [--cache <dir>] [--output <dir>]
 //
-// Run it on your own computer with the Azure key. Only generate talks to
-// Azure, and only for entries whose SSML or voice changed since the last
-// run. validate and package run offline. The packaged files in
-// web/public/sounds are committed; builds (Vercel, CI) never call Azure.
+// After changing phonics.json, run generate, then package. Run it on your
+// own computer with the Azure key. Only generate talks to Azure, and only
+// for entries whose SSML or voice changed since the last run. validate and
+// package run offline. package always writes every voice in the catalog.
+// The packaged files in web/public/sounds are committed; builds (Vercel, CI)
+// never call Azure.
 
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -43,8 +44,6 @@ type Options = {
   cache: string
   output: string
   voices?: string[]
-  only?: string
-  concurrency: number
 }
 
 function parseArgs(argv: string[]): Options {
@@ -53,14 +52,11 @@ function parseArgs(argv: string[]): Options {
     return i >= 0 ? argv[i + 1] : undefined
   }
   const voices = value('voices')
-  const only = value('only')
   return {
     catalog: path.resolve(value('catalog') ?? DEFAULTS.catalog),
     cache: path.resolve(value('cache') ?? DEFAULTS.cache),
     output: path.resolve(value('output') ?? DEFAULTS.output),
     ...(voices ? { voices: voices.split(',') } : {}),
-    ...(only ? { only } : {}),
-    concurrency: Number(value('concurrency') ?? 3),
   }
 }
 
@@ -69,9 +65,7 @@ function selectJobs(catalog: Catalog, options: Options): Job[] {
     v => !catalog.voices.some(c => c.id === v),
   )
   if (unknown?.length) throw new Error(`unknown voice: ${unknown.join(', ')}`)
-  return allJobs(catalog, options.voices).filter(
-    j => !options.only || j.key === options.only,
-  )
+  return allJobs(catalog, options.voices)
 }
 
 const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms))
@@ -116,9 +110,7 @@ async function generate(
       }
     }
   }
-  await Promise.all(
-    Array.from({ length: Math.max(1, options.concurrency) }, worker),
-  )
+  await Promise.all([worker(), worker(), worker()])
   if (failed > 0) throw new Error(`${failed} entries failed to generate`)
 }
 
@@ -136,9 +128,9 @@ function requireCredentials(): Credentials {
   return credentials
 }
 
-/** Validates the cache, then writes the whole bundle (every concept, the chosen voices). */
+/** Validates the cache, then writes the whole bundle (every concept, every voice). */
 async function packageAll(catalog: Catalog, options: Options): Promise<void> {
-  const jobs = selectJobs(catalog, { ...options, only: undefined })
+  const jobs = allJobs(catalog)
   const report = validate(catalog, jobs, options.cache)
   printProblems(report.problems.filter(p => p.warning))
   const errors = report.problems.filter(p => !p.warning)
@@ -148,17 +140,14 @@ async function packageAll(catalog: Catalog, options: Options): Promise<void> {
       'package needs every entry generated and valid: run generate, then validate',
     )
   }
-  const voices = [...new Set(jobs.map(j => j.voice.id))]
   const manifest = await packageBundle(
     catalog,
-    jobs,
     options.cache,
     options.output,
-    voices,
     console.log,
   )
   console.log(
-    `package: ${Object.keys(manifest.entries).length} concepts in ${voices.length} voices to ${options.output}`,
+    `package: ${Object.keys(manifest.entries).length} concepts in ${manifest.voices.length} voices to ${options.output}`,
   )
 }
 
@@ -185,13 +174,9 @@ async function main(): Promise<void> {
     case 'package':
       await packageAll(catalog, options)
       return
-    case 'regenerate':
-      await generate(catalog, options, requireCredentials())
-      await packageAll(catalog, options)
-      return
     default:
       console.error(
-        'usage: node src/cli.ts generate|validate|package|regenerate [options]',
+        'usage: node src/cli.ts generate|validate|package [options]',
       )
       process.exitCode = 2
   }

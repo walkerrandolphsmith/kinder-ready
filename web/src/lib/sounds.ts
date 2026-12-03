@@ -4,8 +4,9 @@ import { pick, type Rng } from './random'
 import type { VoiceChoice } from './storage'
 
 /**
- * The letter sounds are made at build time by tools/sound-gen and served as
- * static files under /sounds:
+ * The letter sounds are made ahead of time by tools/sound-gen, run locally
+ * with the Azure key, and committed under web/public/sounds. They are served
+ * as static files under /sounds:
  *
  *   /sounds/manifest.json                  the voices and the concepts in each
  *   /sounds/<concept>/<voice>/metadata.json  timing (see EntryMetadata)
@@ -13,8 +14,7 @@ import type { VoiceChoice } from './storage'
  *   /sounds/<concept>/<voice>/mouth.svg      Azure's animated mouth
  *
  * A concept is `phonemes/m` (the sound), `letters/m` (the name) or
- * `words/mom`. Without the Azure key the build makes no /sounds folder, and
- * the Learn page says the sounds are not generated.
+ * `words/mom`. The build and the app need no Azure key.
  *
  * Audio and mouth share one clock: the audio element's currentTime. The
  * mouth and the letter highlights are pure functions of it (below), so they

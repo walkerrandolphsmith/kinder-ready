@@ -149,7 +149,7 @@ Do this after you change the letters, words or voices in `web/src/content/phonic
    AZURE_SPEECH_REGION=eastus
    ```
    Or set `AZURE_SPEECH_KEY` and `AZURE_SPEECH_REGION` in the environment. The environment wins over the file.
-3. Run `yarn workspace sound-gen regenerate`. Only new or changed entries go to Azure.
+3. Run `yarn workspace sound-gen generate`, then `yarn workspace sound-gen package`. Only new or changed entries go to Azure.
 4. Check the Learn page (`yarn workspace web dev`), then commit `web/src/content/phonics.json` and `web/public/sounds` together.
 
 The tool never prints, logs or writes the key.
@@ -160,10 +160,9 @@ The tool never prints, logs or writes the key.
 
 | Command      | What it does |
 | ------------ | ------------ |
-| `generate`   | Asks Azure for every sound, letter name and word in `phonics.json`, in every voice (`--voices ana,jenny` for fewer, `--only words/mom` for one). It skips entries already in the cache. The only command that uses the network or the key. |
+| `generate`   | Asks Azure for every sound, letter name and word in `phonics.json`, in every voice (`--voices ana,jenny` for fewer). It skips entries already in the cache. The only command that uses the network or the key. |
 | `validate`   | Checks the cache: audio present, viseme times in order and inside the audio, an SVG mouth, and each word's letters matched to its visemes. |
-| `package`    | Validates, then writes the bundle to `web/public/sounds` (`--output` for another folder): `phonemes/`, `letters/` and `words/`, one folder per concept and voice with `audio.mp3`, `mouth.svg` and `metadata.json`, plus `manifest.json`. The same cache gives the same files, so repackaging changes nothing in git. |
-| `regenerate` | `generate`, then `package`. |
+| `package`    | Validates, then writes the bundle to `web/public/sounds` (`--output` for another folder): `phonemes/`, `letters/` and `words/`, one folder per concept and voice with `audio.mp3`, `mouth.svg` and `metadata.json`, plus `manifest.json`. The same cache gives the same files, so repackaging changes nothing in git. It always writes every voice, so every voice must be generated. |
 
 - **Cache**: one folder per Azure request in `tools/sound-gen/.cache` (not in git), named by a hash of the voice and SSML. Only a changed entry goes to Azure again.
 - **Sync**: the audio element is the only clock. The mouth (`svg.pauseAnimations()`, then `svg.setCurrentTime()` on every frame) and the letter highlights are set from `audio.currentTime`. Some voices have more silence before the speech than their visemes show (Ava's speech starts about 85 ms after her first viseme). `package` measures where the speech starts in each file and stores a correction in its `metadata.json`, so the mouth matches the audio in every voice.

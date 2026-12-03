@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { spawnSync } from 'node:child_process'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
@@ -85,11 +86,10 @@ describe('catalog', () => {
 
 describe('credentials', () => {
   it('prefers the environment and never needs a file then', () => {
-    const found = readCredentials({
-      AZURE_SPEECH_KEY: 'k1',
-      AZURE_SPEECH_REGION: 'eastus',
-      KR_SPEECH_ENV: '/nope',
-    })
+    const found = readCredentials(
+      { AZURE_SPEECH_KEY: 'k1', AZURE_SPEECH_REGION: 'eastus' },
+      '/nope',
+    )
     assert.deepEqual(found, {
       key: 'k1',
       region: 'eastus',
@@ -98,12 +98,14 @@ describe('credentials', () => {
   })
 
   it('reads the local key file when the environment has no key', () => {
-    const file = path.join(tmp(), 'azure-speech.env')
+    const home = tmp()
+    const file = path.join(home, '.config/kinder-ready/azure-speech.env')
+    fs.mkdirSync(path.dirname(file), { recursive: true })
     fs.writeFileSync(
       file,
       'export AZURE_SPEECH_KEY="abc123"\nAZURE_SPEECH_REGION=eastus\n',
     )
-    assert.deepEqual(readCredentials({ KR_SPEECH_ENV: file }), {
+    assert.deepEqual(readCredentials({}, home), {
       key: 'abc123',
       region: 'eastus',
       source: file,
@@ -111,10 +113,7 @@ describe('credentials', () => {
   })
 
   it('returns null when nothing is set', () => {
-    assert.equal(
-      readCredentials({ KR_SPEECH_ENV: path.join(tmp(), 'missing.env') }),
-      null,
-    )
+    assert.equal(readCredentials({}, tmp()), null)
   })
 
   it('parses env files and redacts the key from messages', () => {
@@ -245,13 +244,7 @@ describe('validate and package', () => {
     )
     assert.deepEqual(report.readyVoices, ['ana', 'jenny'])
 
-    const manifest: Manifest = await packageBundle(
-      small,
-      list,
-      cache,
-      output,
-      report.readyVoices,
-    )
+    const manifest: Manifest = await packageBundle(small, cache, output)
     assert.deepEqual(
       manifest.voices.map(v => v.id),
       ['ana', 'jenny'],
@@ -282,11 +275,54 @@ describe('validate and package', () => {
     const cache = tmp()
     const output = tmp()
     fs.writeFileSync(path.join(output, 'keep.txt'), 'mine')
-    const list = writeSyntheticCache(small, cache, {})
+    writeSyntheticCache(small, cache, {})
     await assert.rejects(
-      packageBundle(small, list, cache, output, ['ana']),
+      packageBundle(small, cache, output),
       /did not write/,
     )
     assert.ok(fs.existsSync(path.join(output, 'keep.txt')))
+  })
+
+  it('packages every catalog voice even when the command names fewer', () => {
+    const dir = tmp()
+    const catalogFile = path.join(dir, 'phonics.json')
+    fs.writeFileSync(catalogFile, JSON.stringify(small))
+    const output = path.join(dir, 'sounds')
+    const cli = path.join(root, 'tools/sound-gen/src/cli.ts')
+    const pack = (cache: string) =>
+      spawnSync(
+        process.execPath,
+        [
+          cli,
+          'package',
+          '--voices',
+          'ana',
+          '--catalog',
+          catalogFile,
+          '--cache',
+          cache,
+          '--output',
+          output,
+        ],
+        { encoding: 'utf8' },
+      )
+    const manifestVoices = () =>
+      (
+        JSON.parse(
+          fs.readFileSync(path.join(output, 'manifest.json'), 'utf8'),
+        ) as Manifest
+      ).voices.map(v => v.id)
+
+    const full = tmp()
+    writeSyntheticCache(small, full, {})
+    assert.equal(pack(full).status, 0)
+    assert.deepEqual(manifestVoices(), ['ana', 'jenny'])
+    assert.ok(fs.existsSync(path.join(output, 'words/mom/jenny')))
+
+    const anaOnly = tmp()
+    writeSyntheticCache(small, anaOnly, {}, ['ana'])
+    assert.notEqual(pack(anaOnly).status, 0)
+    assert.deepEqual(manifestVoices(), ['ana', 'jenny'])
+    assert.ok(fs.existsSync(path.join(output, 'words/mom/jenny')))
   })
 })

@@ -3,7 +3,7 @@ import path from 'node:path'
 
 import { decodeAudio, speechOnsetMs } from './audio.ts'
 import { audioFile, entryDir, readEntry, type RawEvents } from './cache.ts'
-import type { Catalog, Job } from './catalog.ts'
+import { type Catalog, type Job, jobs as allJobs } from './catalog.ts'
 import {
   letterTimeline,
   svgTimeOffsetSec,
@@ -173,14 +173,14 @@ export function clearOutput(output: string): void {
   fs.rmSync(output, { recursive: true, force: true })
 }
 
+/** Writes every concept in every catalog voice; the cache must hold them all. */
 export async function packageBundle(
   catalog: Catalog,
-  jobs: Job[],
   cache: string,
   output: string,
-  voices: string[],
   log: (line: string) => void = () => {},
 ): Promise<Manifest> {
+  const voices = catalog.voices.map(v => v.id)
   clearOutput(output)
   fs.mkdirSync(output, { recursive: true })
   fs.writeFileSync(
@@ -190,12 +190,12 @@ export async function packageBundle(
   const manifest: Manifest = {
     version: 1,
     generatedAt: '',
-    defaultVoice: voices.includes(catalog.defaultVoice)
-      ? catalog.defaultVoice
-      : (voices[0] ?? catalog.defaultVoice),
-    voices: catalog.voices
-      .filter(v => voices.includes(v.id))
-      .map(({ id, label, description }) => ({ id, label, description })),
+    defaultVoice: catalog.defaultVoice,
+    voices: catalog.voices.map(({ id, label, description }) => ({
+      id,
+      label,
+      description,
+    })),
     entries: {},
   }
   type Measured = {
@@ -206,8 +206,7 @@ export async function packageBundle(
     firstVisemeMs: number | null
   }
   const measured: Measured[] = []
-  for (const job of jobs) {
-    if (!voices.includes(job.voice.id)) continue
+  for (const job of allJobs(catalog)) {
     const events = readEntry(cache, job)
     const source = audioFile(entryDir(cache, job.hash))
     if (!events || !source) throw new Error(`${jobTag(job)} is not generated`)

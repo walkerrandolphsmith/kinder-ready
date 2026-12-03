@@ -3,21 +3,18 @@ import os from 'node:os'
 import path from 'node:path'
 
 /**
- * The Azure Speech key and region. They come from the environment
- * (AZURE_SPEECH_KEY and AZURE_SPEECH_REGION, as set on Vercel). When the
- * environment does not set them, a local key file is read instead:
- * ~/.config/kinder-ready/azure-speech.env, or the file KR_SPEECH_ENV names.
+ * The Azure Speech key and region, used only on the computer that runs
+ * generate. They come from the environment (AZURE_SPEECH_KEY and
+ * AZURE_SPEECH_REGION). When the environment does not set them, the local
+ * key file ~/.config/kinder-ready/azure-speech.env is read instead.
  *
  * The key is never printed, logged or written to disk by this tool. Only
  * the source of the credentials (never their value) is described.
  */
 export type Credentials = { key: string; region: string; source: string }
 
-export function defaultKeyFile(env: NodeJS.ProcessEnv = process.env): string {
-  return (
-    env.KR_SPEECH_ENV ??
-    path.join(os.homedir(), '.config', 'kinder-ready', 'azure-speech.env')
-  )
+export function keyFile(home: string = os.homedir()): string {
+  return path.join(home, '.config', 'kinder-ready', 'azure-speech.env')
 }
 
 export function parseEnvFile(text: string): Record<string, string> {
@@ -35,12 +32,13 @@ export function parseEnvFile(text: string): Record<string, string> {
 /** Null when no credentials are set anywhere. */
 export function readCredentials(
   env: NodeJS.ProcessEnv = process.env,
+  home: string = os.homedir(),
 ): Credentials | null {
   const key = env.AZURE_SPEECH_KEY?.trim()
   const region = env.AZURE_SPEECH_REGION?.trim()
   if (key && region) return { key, region, source: 'environment' }
 
-  const file = defaultKeyFile(env)
+  const file = keyFile(home)
   let text: string
   try {
     text = fs.readFileSync(file, 'utf8')
