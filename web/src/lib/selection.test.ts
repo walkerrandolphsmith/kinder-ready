@@ -3,11 +3,11 @@ import { describe, expect, it } from 'vitest'
 import { VARIANTS } from '@/content/categories'
 
 import {
-  ALL_ITEMS,
   defaultEnabledVariants,
   getItem,
   type Item,
   ITEMS_BY_CATEGORY,
+  PRACTICE_ITEMS,
 } from './items'
 import { seededRng } from './random'
 import {
@@ -53,7 +53,7 @@ describe('buildPool', () => {
 
   it('uses every item for "everything"', () => {
     const pool = buildPool({ kind: 'everything' }, noStats, enabled)
-    expect(pool.items).toHaveLength(ALL_ITEMS.length)
+    expect(pool.items).toHaveLength(PRACTICE_ITEMS.length)
     expect(pool.flow).toBe('everything')
   })
 
@@ -81,7 +81,7 @@ describe('buildPool', () => {
   it('falls back to everything with a message when there is no history', () => {
     const pool = buildPool({ kind: 'focus' }, noStats, enabled)
     expect(pool.flow).toBe('everything')
-    expect(pool.items).toHaveLength(ALL_ITEMS.length)
+    expect(pool.items).toHaveLength(PRACTICE_ITEMS.length)
     expect(pool.notice).toMatch(/no items are marked/)
   })
 

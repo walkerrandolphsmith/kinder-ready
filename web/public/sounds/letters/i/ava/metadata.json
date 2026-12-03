@@ -1,0 +1,1 @@
+{"key":"letters/i","kind":"letters","text":"i","voice":"ava","audio":"audio.mp3","mouth":"mouth.svg","durationMs":823.5833,"onsetMs":200,"firstVisemeMs":108.824,"syncOffsetMs":51,"svgTimeOffsetSec":0.4037,"visemes":[{"id":0,"offsetMs":50},{"id":11,"offsetMs":108.824},{"id":0,"offsetMs":447}],"letters":[{"char":"i","startMs":108.8,"endMs":447}],"approximate":false}

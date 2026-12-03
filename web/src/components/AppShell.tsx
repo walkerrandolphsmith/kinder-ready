@@ -7,11 +7,13 @@ import { useStore } from '@/lib/store'
 
 const LINKS = [
   { href: '/', label: 'Practice' },
+  { href: '/learn/', label: 'Learn' },
   { href: '/progress/', label: 'Progress' },
   { href: '/settings/', label: 'Settings' },
+  { href: '/backstage/', label: 'Backstage' },
 ]
 
-/** The parent-facing pages: practice setup, progress and settings. */
+/** The parent-facing pages: practice setup, Learn, progress, settings and backstage. */
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
   return (
@@ -31,7 +33,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           Kinder Ready
         </Link>
         <nav aria-label="Main">
-          <ul className="flex gap-1">
+          <ul className="flex flex-wrap gap-1">
             {LINKS.map(link => {
               const active =
                 link.href === '/'

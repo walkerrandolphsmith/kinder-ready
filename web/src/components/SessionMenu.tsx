@@ -10,27 +10,36 @@ import { useEffect, useRef, useState } from 'react'
  *
  * A native modal <dialog> makes the rest of the page inert (so focus stays
  * inside), closes on Escape and returns focus to the More button.
+ *
+ * Learn lessons use the same menu: they say "letter" and "lesson", and have
+ * no peek. Undo shows only where marks are made.
  */
 export function SessionMenu({
   open,
   onClose,
   canUndo,
-  peeking,
+  peeking = false,
   markedCount,
   onSkip,
   onPeek,
   onUndo,
   onEnd,
+  item = 'card',
+  session = 'session',
 }: {
   open: boolean
   onClose: () => void
   canUndo: boolean
-  peeking: boolean
+  peeking?: boolean
   markedCount: number
   onSkip: () => void
-  onPeek: () => void
-  onUndo: () => void
+  onPeek?: () => void
+  onUndo?: () => void
   onEnd: () => void
+  /** What one step is called: "card" or "letter". */
+  item?: string
+  /** What the whole run is called: "session" or "lesson". */
+  session?: string
 }) {
   const ref = useRef<HTMLDialogElement>(null)
   const [confirming, setConfirming] = useState(false)
@@ -80,7 +89,7 @@ export function SessionMenu({
       <div className="flex flex-col gap-5 p-5">
         <div className="flex items-center justify-between gap-3">
           <h2 id="session-menu-title" className="text-xl font-bold">
-            {confirming ? 'End this session?' : 'More options'}
+            {confirming ? `End this ${session}?` : 'More options'}
           </h2>
           <button
             type="button"
@@ -96,8 +105,8 @@ export function SessionMenu({
         {confirming ? (
           <div className="flex flex-col gap-4">
             <p className="text-lg">
-              {markedCount} {markedCount === 1 ? 'card is' : 'cards are'} marked
-              and saved. You will see a summary of this session.
+              {markedCount} {markedCount === 1 ? `${item} is` : `${item}s are`}{' '}
+              marked and saved. You will see a summary of this {session}.
             </p>
             <button
               type="button"
@@ -105,7 +114,7 @@ export function SessionMenu({
               className="min-h-16 rounded-2xl bg-incorrect px-5 text-xl font-bold text-white active:bg-incorrect-dark"
               data-test="confirm-end"
             >
-              End session
+              End {session}
             </button>
             <button
               type="button"
@@ -120,7 +129,7 @@ export function SessionMenu({
           <>
             <div
               role="group"
-              aria-label="This card"
+              aria-label={`This ${item}`}
               className="flex flex-col gap-3"
             >
               <button
@@ -132,32 +141,36 @@ export function SessionMenu({
                 <span aria-hidden="true" className="w-8 text-center text-2xl">
                   ⏭
                 </span>
-                Skip this card
+                Skip this {item}
               </button>
-              <button
-                type="button"
-                onClick={run(onPeek)}
-                aria-pressed={peeking}
-                className={action}
-                data-test="peek"
-              >
-                <span aria-hidden="true" className="w-8 text-center text-2xl">
-                  👀
-                </span>
-                {peeking ? 'Hide the answer' : 'Peek at the answer'}
-              </button>
-              <button
-                type="button"
-                onClick={run(onUndo)}
-                disabled={!canUndo}
-                className={action}
-                data-test="undo"
-              >
-                <span aria-hidden="true" className="w-8 text-center text-2xl">
-                  ↩
-                </span>
-                Undo last mark
-              </button>
+              {onPeek ? (
+                <button
+                  type="button"
+                  onClick={run(onPeek)}
+                  aria-pressed={peeking}
+                  className={action}
+                  data-test="peek"
+                >
+                  <span aria-hidden="true" className="w-8 text-center text-2xl">
+                    👀
+                  </span>
+                  {peeking ? 'Hide the answer' : 'Peek at the answer'}
+                </button>
+              ) : null}
+              {onUndo ? (
+                <button
+                  type="button"
+                  onClick={run(onUndo)}
+                  disabled={!canUndo}
+                  className={action}
+                  data-test="undo"
+                >
+                  <span aria-hidden="true" className="w-8 text-center text-2xl">
+                    ↩
+                  </span>
+                  Undo last mark
+                </button>
+              ) : null}
             </div>
 
             <hr className="border-t-2 border-gray-200" />
@@ -171,7 +184,7 @@ export function SessionMenu({
               <span aria-hidden="true" className="w-8 text-center text-2xl">
                 ⏹
               </span>
-              End session
+              End {session}
             </button>
           </>
         )}

@@ -1,0 +1,1 @@
+{"key":"phonemes/g","kind":"phonemes","text":"g","voice":"jenny","audio":"audio.mp3","mouth":"mouth.svg","durationMs":1147.0833,"onsetMs":145,"firstVisemeMs":108.824,"syncOffsetMs":0,"svgTimeOffsetSec":0.4037,"visemes":[{"id":0,"offsetMs":50},{"id":20,"offsetMs":108.824},{"id":0,"offsetMs":241}],"letters":[{"char":"g","startMs":108.8,"endMs":241}],"approximate":false}

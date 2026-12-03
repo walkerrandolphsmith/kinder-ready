@@ -1,0 +1,1 @@
+{"key":"phonemes/g","kind":"phonemes","text":"g","voice":"ava","audio":"audio.mp3","mouth":"mouth.svg","durationMs":573.5416,"onsetMs":190,"firstVisemeMs":108.824,"syncOffsetMs":41,"svgTimeOffsetSec":0.4037,"visemes":[{"id":0,"offsetMs":50},{"id":20,"offsetMs":108.824},{"id":0,"offsetMs":197}],"letters":[{"char":"g","startMs":108.8,"endMs":197}],"approximate":false}

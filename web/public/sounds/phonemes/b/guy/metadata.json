@@ -1,0 +1,1 @@
+{"key":"phonemes/b","kind":"phonemes","text":"b","voice":"guy","audio":"audio.mp3","mouth":"mouth.svg","durationMs":1264.75,"onsetMs":170,"firstVisemeMs":138.235,"syncOffsetMs":0,"svgTimeOffsetSec":0.3743,"visemes":[{"id":0,"offsetMs":50},{"id":21,"offsetMs":138.235},{"id":0,"offsetMs":329}],"letters":[{"char":"b","startMs":138.2,"endMs":329}],"approximate":false}

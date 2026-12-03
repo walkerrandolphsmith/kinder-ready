@@ -1,0 +1,1 @@
+{"key":"phonemes/c","kind":"phonemes","text":"c","voice":"guy","audio":"audio.mp3","mouth":"mouth.svg","durationMs":1279.4166,"onsetMs":185,"firstVisemeMs":123.529,"syncOffsetMs":21,"svgTimeOffsetSec":0.389,"visemes":[{"id":0,"offsetMs":50},{"id":20,"offsetMs":123.529},{"id":0,"offsetMs":344}],"letters":[{"char":"c","startMs":123.5,"endMs":344}],"approximate":false}

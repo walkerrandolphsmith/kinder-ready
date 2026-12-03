@@ -1,10 +1,10 @@
 import { CATEGORIES, type Category, type Variant } from '@/content/categories'
 
 import {
-  ALL_ITEMS,
   applicableVariants,
   type EnabledVariants,
   type Item,
+  PRACTICE_ITEMS,
 } from './items'
 import { MASTERY_WINDOW } from './mastery'
 import { pick, type Rng, weightedIndex } from './random'
@@ -47,7 +47,7 @@ export function buildPool(
   flow: Flow,
   stats: Map<string, ItemStat>,
   enabled: EnabledVariants,
-  items: readonly Item[] = ALL_ITEMS,
+  items: readonly Item[] = PRACTICE_ITEMS,
 ): Pool {
   const showable = items.filter(i => applicableVariants(i, enabled).length > 0)
   const categoriesOf = (list: Item[]) =>

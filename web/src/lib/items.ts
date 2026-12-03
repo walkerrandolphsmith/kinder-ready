@@ -1,11 +1,13 @@
 import {
   CATEGORIES,
   type Category,
+  isPracticeCategory,
   isVariantOf,
   type Variant,
   VARIANTS,
 } from '@/content/categories'
 import { LETTER_PICTURES } from '@/content/letterPictures'
+import { LETTER_SOUNDS, soundLabel } from '@/content/phonics'
 import { SHAPE_LABELS, SHAPES } from '@/content/shapes'
 import { SIGHT_WORDS } from '@/content/sightWords'
 
@@ -34,9 +36,15 @@ export const ITEMS_BY_CATEGORY: Record<Category, Item[]> = {
   ),
   shapes: SHAPES.map(s => item('shapes', s, SHAPE_LABELS[s])),
   sight: SIGHT_WORDS.map(w => item('sight', w.word)),
+  sounds: LETTER_SOUNDS.map(s => item('sounds', s.letter, soundLabel(s))),
 }
 
 export const ALL_ITEMS: Item[] = CATEGORIES.flatMap(c => ITEMS_BY_CATEGORY[c])
+
+/** The items flash-card practice draws from (not letter sounds). */
+export const PRACTICE_ITEMS: Item[] = ALL_ITEMS.filter(i =>
+  isPracticeCategory(i.category),
+)
 
 const ITEM_BY_ID = new Map(ALL_ITEMS.map(i => [i.id, i]))
 
@@ -79,6 +87,7 @@ export function defaultEnabledVariants(): EnabledVariants {
     counting: [...VARIANTS.counting],
     shapes: [...VARIANTS.shapes],
     sight: [...VARIANTS.sight],
+    sounds: [...VARIANTS.sounds],
   }
 }
 
