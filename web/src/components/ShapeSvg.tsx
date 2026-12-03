@@ -16,7 +16,7 @@ function ShapePath({ shape, form }: { shape: Shape; form?: TriangleForm }) {
       return <ellipse cx={100} cy={100} rx={g.rx} ry={g.ry} />
     case 'polygon':
       return <polygon points={g.points.map(pt).join(' ')} />
-    case 'curve':
+    default:
       return (
         <path
           d={`M${pt(g.start)} ${g.segments.map(s => `C ${s.map(pt).join(' ')}`).join(' ')} Z`}

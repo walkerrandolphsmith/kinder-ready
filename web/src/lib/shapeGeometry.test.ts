@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
 
 import {
+  type Shape,
   SHAPE_MAX_ROTATION,
   SHAPE_SCALE,
-  type Shape,
   SHAPES,
   TRIANGLE_FORMS,
   type TriangleForm,
@@ -43,7 +43,7 @@ function outlinePoints(g: ShapeGeometry): Point[] {
       return around(g.rx, g.ry)
     case 'polygon':
       return g.points
-    case 'curve': {
+    default: {
       const points: Point[] = [g.start]
       let from = g.start
       for (const seg of g.segments) {

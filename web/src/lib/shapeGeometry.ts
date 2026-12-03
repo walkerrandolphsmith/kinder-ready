@@ -166,7 +166,7 @@ export function shapeGeometry(
           }),
         ),
       }
-    case 'heart':
+    default:
       return HEART
   }
 }
