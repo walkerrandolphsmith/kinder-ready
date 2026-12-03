@@ -56,7 +56,7 @@ The content is in `web/src/content`. `letterPictures.ts` maps each letter to its
 
 ### Learn: letter sounds
 
-The **Learn** page has three lessons. Pick a lesson and one or more letters, then tap **Start**.
+The **Learn** page has three lessons. Pick a lesson and one or more letters, then tap **Start**. **Select all** picks all 26 letters. When all are picked, it changes to **Clear all**, which keeps only Aa, because each lesson keeps at least one letter.
 
 - **Hear the sound**: the letter, a still picture of the mouth making the sound, and a line for the parent to read, such as "Close your lips. Hum: mmm." **Hear the sound** plays the sound and the mouth moves with it. **Hear the name** plays the letter name.
 - **Sounds in words**: three words for each letter, with a picture where an emoji shows the word well. The letter with the sound is blue and underlined. Each letter lights up while the voice says it. The cue asks the child for another word with the sound.

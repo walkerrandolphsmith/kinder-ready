@@ -8,6 +8,7 @@ import {
   soundLabel,
   wordKey,
 } from '@/content/phonics'
+import { allPicked, toggleAll, toggleLetter } from '@/lib/letterPicks'
 import { loadEntry, type ManifestState } from '@/lib/soundLoader'
 import { letterReady, offeredVoices } from '@/lib/sounds'
 import type { LearnMode, VoiceChoice } from '@/lib/storage'
@@ -42,6 +43,8 @@ export const MODE_OPTIONS: {
   },
 ]
 
+const ALL_LETTERS = LETTER_SOUNDS.map(s => s.letter)
+
 export function LearnSetup({
   sounds,
   onStart,
@@ -60,19 +63,9 @@ export function LearnSetup({
   }
   const startLetters = learn.letters.filter(ready)
 
-  const toggleLetter = (letter: string) => {
-    const has = learn.letters.includes(letter)
-    // Keep at least one letter.
-    if (has && learn.letters.length === 1) return
-    updateSettings({
-      learn: {
-        ...learn,
-        letters: has
-          ? learn.letters.filter(l => l !== letter)
-          : [...learn.letters, letter].sort(),
-      },
-    })
-  }
+  const setLetters = (letters: string[]) =>
+    updateSettings({ learn: { ...learn, letters } })
+  const everyLetter = allPicked(learn.letters, ALL_LETTERS)
 
   const pickVoice = (choice: VoiceChoice) => {
     updateSettings({ voice: choice })
@@ -154,6 +147,23 @@ export function LearnSetup({
         <p className="text-base text-muted">
           Tap a letter to add it or take it out. Each lesson keeps at least one.
         </p>
+        <button
+          type="button"
+          aria-pressed={everyLetter}
+          onClick={() => setLetters(toggleAll(learn.letters, ALL_LETTERS))}
+          className={`${tileClass(everyLetter)} mt-3 flex min-h-20 flex-col items-start justify-center pr-12 sm:w-80`}
+          data-test="learn-letters-all"
+        >
+          <CheckBadge selected={everyLetter} />
+          <span className="text-xl font-bold">
+            {everyLetter ? 'Clear all' : 'Select all'}
+          </span>
+          <span className="text-base text-muted">
+            {everyLetter
+              ? 'Keep only Aa. Each lesson keeps at least one.'
+              : 'Pick all 26 letters.'}
+          </span>
+        </button>
         <div className="mt-3 grid grid-cols-4 gap-3 sm:grid-cols-6 lg:grid-cols-7">
           {LETTER_SOUNDS.map(sound => {
             const checked = learn.letters.includes(sound.letter)
@@ -169,7 +179,9 @@ export function LearnSetup({
                 title={
                   onlyOne ? 'Each lesson keeps at least one letter' : undefined
                 }
-                onClick={() => toggleLetter(sound.letter)}
+                onClick={() =>
+                  setLetters(toggleLetter(learn.letters, sound.letter))
+                }
                 className={`${tileClass(checked)} flex min-h-24 flex-col items-start justify-between pr-9`}
                 data-test={`learn-letter-${sound.letter}`}
               >

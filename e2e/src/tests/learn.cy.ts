@@ -23,6 +23,43 @@ describe('Learn letter sounds', () => {
       .should('have.attr', 'aria-checked', 'true')
   })
 
+  it('selects all letters, then clears them to one', () => {
+    cy.visitApp('/learn/')
+    cy.get('[data-test=learn-letters-all]')
+      .should('have.css', 'cursor', 'pointer')
+      .and('have.attr', 'aria-pressed', 'false')
+      .and('contain', 'Select all')
+      .click()
+    cy.get('[data-test=learn-letters-all]')
+      .should('have.attr', 'aria-pressed', 'true')
+      .and('contain', 'Clear all')
+    cy.get(
+      '[data-test^=learn-letter-][role=checkbox][aria-checked=true]',
+    ).should('have.length', 26)
+
+    // The choice is saved with the other settings.
+    cy.reload()
+    cy.get('[data-test=learn-letters-all]').should(
+      'have.attr',
+      'aria-pressed',
+      'true',
+    )
+
+    // Clear all keeps only Aa, because each lesson keeps at least one.
+    cy.get('[data-test=learn-letters-all]').click()
+    cy.get('[data-test^=learn-letter-][role=checkbox][aria-checked=true]')
+      .should('have.length', 1)
+      .and('have.attr', 'data-test', 'learn-letter-a')
+    cy.get('[data-test=learn-letters-all]')
+      .should('have.attr', 'aria-pressed', 'false')
+      .and('contain', 'Select all')
+
+    // Taking out one letter after Select all turns it back to Select all.
+    cy.get('[data-test=learn-letters-all]').click()
+    cy.get('[data-test=learn-letter-q]').click()
+    cy.get('[data-test=learn-letters-all]').should('contain', 'Select all')
+  })
+
   it('teaches a sound with the mouth, in the pinned voice', () => {
     cy.visitApp('/learn/')
     cy.get('[data-test=sounds-error]').should('not.exist')
