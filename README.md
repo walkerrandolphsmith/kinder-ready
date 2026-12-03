@@ -4,6 +4,13 @@ Kinder Ready is a flash-card app for kindergarten entrance exam practice. A pare
 
 There is no backend and there are no accounts. All data stays in the browser's localStorage, and the site is a static export, so hosting costs nothing.
 
+<p>
+  <img src="docs/screenshots/setup-landscape.jpg" alt="The setup screen" width="49%">
+  <img src="docs/screenshots/card-letters-picture-landscape.jpg" alt="A letter card with a picture" width="49%">
+</p>
+
+More screenshots, at iPad portrait and landscape sizes, are in [`docs/screenshots`](docs/screenshots).
+
 ## Getting Started
 
 ```

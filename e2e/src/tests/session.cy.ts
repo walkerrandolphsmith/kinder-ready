@@ -18,7 +18,10 @@ describe('a practice session', () => {
         const letter = String(itemId).split(':')[1]
         cy.get('[data-test=cue]').should('not.contain', 'Answer:')
         cy.get('[data-test=peek]').trigger('pointerdown')
-        cy.get('[data-test=cue]').should('contain', `Answer:`).and('contain', letter)
+        // A lowercase-only card answers "f", so match either case.
+        cy.get('[data-test=cue]')
+          .invoke('text')
+          .should('match', new RegExp(`Answer:.*${letter}`, 'i'))
         cy.get('[data-test=peek]').trigger('pointerup')
         cy.get('[data-test=cue]').should('not.contain', 'Answer:')
       })

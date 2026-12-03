@@ -29,11 +29,13 @@ export function Hand({
   const thumbUp = raised === 5
   return (
     <svg
-      viewBox="0 0 220 290"
+      viewBox="-40 0 300 300"
       className={className}
       aria-hidden="true"
       data-fingers={raised}
     >
+      {/* The box is wider than the hand (x from -40 to 260) so the thumb fits,
+          and symmetric about x = 110 so a mirrored hand fits too. */}
       <g
         transform={mirrored ? 'translate(220 0) scale(-1 1)' : undefined}
         fill={SKIN}
@@ -42,7 +44,7 @@ export function Hand({
         strokeLinejoin="round"
       >
         {/* Wrist */}
-        <rect x={82} y={228} width={78} height={70} rx={14} />
+        <rect x={82} y={228} width={78} height={62} rx={14} />
         {/* Raised fingers sit behind the palm. */}
         {FINGERS.map((f, i) =>
           i < raised ? (
@@ -57,15 +59,15 @@ export function Hand({
             />
           ) : null,
         )}
-        {/* Thumb, held out to the side */}
+        {/* Thumb, held out to the side. Its base tucks under the palm. */}
         {thumbUp ? (
           <rect
-            x={20}
-            y={120}
-            width={32}
-            height={96}
-            rx={16}
-            transform="rotate(-38 52 210)"
+            x={40}
+            y={110}
+            width={34}
+            height={120}
+            rx={17}
+            transform="rotate(-38 70 215)"
             data-finger="up"
           />
         ) : null}
