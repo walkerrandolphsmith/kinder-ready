@@ -54,7 +54,7 @@ export const TERMS: readonly Term[] = [
       'Linking graphemes to phonemes. Children use phonics to read and spell.',
     examples: ['s says /s/', 'sh says /sh/'],
     inApp: {
-      note: 'Letter cards ask for the letter name, not the sound. The “letter with a picture” style shows a word that starts with the letter’s usual sound, such as S with a sun.',
+      note: 'Letter cards ask for the letter name. The “letter with a picture” style shows a word that starts with the letter’s usual sound, such as S with a sun. Learn teaches the sounds: the child hears each sound and sees the mouth, finds it in words, then says it back while you mark it.',
     },
   },
   {
@@ -217,7 +217,7 @@ export const KINDERGARTEN_ENTRY: readonly string[] = [
 ]
 
 export const KINDERGARTEN_IN_APP: InApp = {
-  note: 'The Letters category practices letter names, A to Z, in uppercase and lowercase. The app does not ask for letter sounds yet.',
+  note: 'The Letters category practices letter names, A to Z, in uppercase and lowercase. Learn teaches one sound for each letter. In “Say it back” you mark each sound correct or incorrect, and Progress shows the results under Letter sounds.',
 }
 
 export type DifficultyRule = {

@@ -33,7 +33,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           Kinder Ready
         </Link>
         <nav aria-label="Main">
-          <ul className="flex gap-1">
+          <ul className="flex flex-wrap gap-1">
             {LINKS.map(link => {
               const active =
                 link.href === '/'
