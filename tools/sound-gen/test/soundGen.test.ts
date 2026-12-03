@@ -276,10 +276,7 @@ describe('validate and package', () => {
     const output = tmp()
     fs.writeFileSync(path.join(output, 'keep.txt'), 'mine')
     writeSyntheticCache(small, cache, {})
-    await assert.rejects(
-      packageBundle(small, cache, output),
-      /did not write/,
-    )
+    await assert.rejects(packageBundle(small, cache, output), /did not write/)
     assert.ok(fs.existsSync(path.join(output, 'keep.txt')))
   })
 
