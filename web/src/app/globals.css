@@ -77,20 +77,23 @@ body {
 }
 
 /* The card fonts (see src/content/fonts.ts): regular or medium weight,
-   upright. */
+   upright, with every letter drawn on its own (no ligatures such as fi). */
 .card-font-andika {
   font-family: var(--font-andika), sans-serif;
   font-weight: 400;
+  font-variant-ligatures: none;
 }
 
 .card-font-atkinson {
   font-family: var(--font-atkinson), sans-serif;
   font-weight: 400;
+  font-variant-ligatures: none;
 }
 
 .card-font-literata {
   font-family: var(--font-literata), serif;
   font-weight: 500;
+  font-variant-ligatures: none;
 }
 
 .glyph-single {
