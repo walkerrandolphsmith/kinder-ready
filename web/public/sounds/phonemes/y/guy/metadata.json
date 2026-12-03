@@ -1,0 +1,1 @@
+{"key":"phonemes/y","kind":"phonemes","text":"y","voice":"guy","audio":"audio.mp3","mouth":"mouth.svg","durationMs":1353,"onsetMs":170,"firstVisemeMs":138.235,"syncOffsetMs":0,"svgTimeOffsetSec":0.3743,"visemes":[{"id":0,"offsetMs":50},{"id":6,"offsetMs":138.235},{"id":0,"offsetMs":432}],"letters":[{"char":"y","startMs":138.2,"endMs":432}],"approximate":false}

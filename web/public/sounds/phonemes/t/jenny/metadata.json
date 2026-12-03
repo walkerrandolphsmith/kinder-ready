@@ -1,0 +1,1 @@
+{"key":"phonemes/t","kind":"phonemes","text":"t","voice":"jenny","audio":"audio.mp3","mouth":"mouth.svg","durationMs":1235.2916,"onsetMs":165,"firstVisemeMs":108.824,"syncOffsetMs":16,"svgTimeOffsetSec":0.4037,"visemes":[{"id":0,"offsetMs":50},{"id":19,"offsetMs":108.824},{"id":0,"offsetMs":329}],"letters":[{"char":"t","startMs":108.8,"endMs":329}],"approximate":false}

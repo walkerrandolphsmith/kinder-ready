@@ -2,10 +2,13 @@ import {
   CATEGORIES,
   type Category,
   isCategory,
+  isPracticeCategory,
   isVariantOf,
+  type PracticeCategory,
   type Variant,
 } from '@/content/categories'
 import { type CardFont, isCardFont } from '@/content/fonts'
+import { DEFAULT_VOICE, letterSound, VOICE_IDS } from '@/content/phonics'
 
 import { defaultEnabledVariants, type EnabledVariants } from './items'
 
@@ -41,11 +44,15 @@ export const FLOW_KINDS: readonly FlowKind[] = [
   'focus',
 ]
 
+/** A practice flow, or a Learn lesson where the parent marks each sound. */
+export type SessionFlow = FlowKind | 'learn'
+export const SESSION_FLOWS: readonly SessionFlow[] = [...FLOW_KINDS, 'learn']
+
 export type SessionRecord = {
   id: string
   startedAt: number
   endedAt?: number
-  flow: FlowKind
+  flow: SessionFlow
   categories: Category[]
   length: number
 }
@@ -59,13 +66,35 @@ export function isFontChoice(value: unknown): value is FontChoice {
   return value === 'mix' || isCardFont(value)
 }
 
+/** 'mix' picks a voice at random for each letter; a voice id pins it. */
+export type VoiceChoice = 'mix' | string
+
+export function isVoiceChoice(value: unknown): value is VoiceChoice {
+  return (
+    value === 'mix' || (typeof value === 'string' && VOICE_IDS.includes(value))
+  )
+}
+
+/** The three Learn lessons: hear the sound, sounds in words, say it back. */
+export type LearnMode = 'sound' | 'words' | 'say'
+export const LEARN_MODES: readonly LearnMode[] = ['sound', 'words', 'say']
+
+export type LearnSettings = {
+  mode: LearnMode
+  /** Lowercase letters, in alphabetical order. */
+  letters: string[]
+}
+
 export type Settings = {
   sessionLength: number
   flow: FlowKind
-  categories: Category[]
+  categories: PracticeCategory[]
   variants: EnabledVariants
   /** Font for letter, numeral and sight word cards. */
   font: FontChoice
+  /** The voice of the Learn lessons. */
+  voice: VoiceChoice
+  learn: LearnSettings
 }
 
 export type AppData = {
@@ -82,6 +111,8 @@ export function defaultSettings(): Settings {
     categories: ['letters'],
     variants: defaultEnabledVariants(),
     font: 'mix',
+    voice: DEFAULT_VOICE,
+    learn: { mode: 'sound', letters: ['a', 'm', 's', 't'] },
   }
 }
 
@@ -174,7 +205,7 @@ function normalizeSession(value: unknown): SessionRecord | null {
   if (
     typeof id !== 'string' ||
     typeof startedAt !== 'number' ||
-    !FLOW_KINDS.includes(flow as FlowKind) ||
+    !SESSION_FLOWS.includes(flow as SessionFlow) ||
     !Array.isArray(categories) ||
     typeof length !== 'number'
   )
@@ -183,7 +214,7 @@ function normalizeSession(value: unknown): SessionRecord | null {
     id,
     startedAt,
     ...(typeof endedAt === 'number' ? { endedAt } : {}),
-    flow: flow as FlowKind,
+    flow: flow as SessionFlow,
     categories: categories.filter(isCategory),
     length,
   }
@@ -204,7 +235,7 @@ function normalizeSettings(value: unknown): Settings {
     }
   }
   const categories = Array.isArray(value.categories)
-    ? value.categories.filter(isCategory)
+    ? value.categories.filter(isPracticeCategory)
     : defaults.categories
   return {
     sessionLength:
@@ -218,6 +249,31 @@ function normalizeSettings(value: unknown): Settings {
     categories,
     variants,
     font: isFontChoice(value.font) ? value.font : defaults.font,
+    voice: isVoiceChoice(value.voice) ? value.voice : defaults.voice,
+    learn: normalizeLearn(value.learn, defaults.learn),
+  }
+}
+
+function normalizeLearn(
+  value: unknown,
+  defaults: LearnSettings,
+): LearnSettings {
+  if (!isRecord(value)) return defaults
+  const letters = Array.isArray(value.letters)
+    ? [
+        ...new Set(
+          value.letters.filter(
+            (l): l is string =>
+              typeof l === 'string' && letterSound(l) !== undefined,
+          ),
+        ),
+      ].sort()
+    : []
+  return {
+    mode: LEARN_MODES.includes(value.mode as LearnMode)
+      ? (value.mode as LearnMode)
+      : defaults.mode,
+    letters: letters.length > 0 ? letters : defaults.letters,
   }
 }
 

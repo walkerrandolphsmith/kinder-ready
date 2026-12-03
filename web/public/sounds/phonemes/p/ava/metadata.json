@@ -1,0 +1,1 @@
+{"key":"phonemes/p","kind":"phonemes","text":"p","voice":"ava","audio":"audio.mp3","mouth":"mouth.svg","durationMs":661.7916,"onsetMs":205,"firstVisemeMs":123.529,"syncOffsetMs":41,"svgTimeOffsetSec":0.389,"visemes":[{"id":0,"offsetMs":50},{"id":21,"offsetMs":123.529},{"id":0,"offsetMs":285}],"letters":[{"char":"p","startMs":123.5,"endMs":285}],"approximate":false}

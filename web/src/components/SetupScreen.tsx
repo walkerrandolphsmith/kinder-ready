@@ -3,9 +3,10 @@
 import { useMemo } from 'react'
 
 import {
-  CATEGORIES,
   type Category,
   CATEGORY_INFO,
+  PRACTICE_CATEGORIES,
+  type PracticeCategory,
   type Variant,
   variantInfo,
   VARIANTS,
@@ -63,12 +64,12 @@ export function SetupScreen({ onStart }: { onStart: (pool: Pool) => void }) {
     [settings, stats],
   )
 
-  const toggleCategory = (category: Category) => {
+  const toggleCategory = (category: PracticeCategory) => {
     const has = settings.categories.includes(category)
     updateSettings({
       categories: has
         ? settings.categories.filter(c => c !== category)
-        : CATEGORIES.filter(
+        : PRACTICE_CATEGORIES.filter(
             c => c === category || settings.categories.includes(c),
           ),
     })
@@ -91,8 +92,8 @@ export function SetupScreen({ onStart }: { onStart: (pool: Pool) => void }) {
   }
 
   // Styles show only for the categories this session can use.
-  const styleCategories =
-    settings.flow === 'categories' ? settings.categories : CATEGORIES
+  const styleCategories: readonly PracticeCategory[] =
+    settings.flow === 'categories' ? settings.categories : PRACTICE_CATEGORIES
 
   return (
     <div className="flex flex-col gap-8" data-test="setup" data-loaded={loaded}>
@@ -136,7 +137,7 @@ export function SetupScreen({ onStart }: { onStart: (pool: Pool) => void }) {
 
         {settings.flow === 'categories' ? (
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-            {CATEGORIES.map(category => {
+            {PRACTICE_CATEGORIES.map(category => {
               const info = CATEGORY_INFO[category]
               const selected = settings.categories.includes(category)
               return (

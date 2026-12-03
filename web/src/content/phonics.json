@@ -1,0 +1,607 @@
+{
+  "rate": "-15%",
+  "voices": [
+    {
+      "id": "ana",
+      "azure": "en-US-AnaNeural",
+      "label": "Ana",
+      "description": "Child"
+    },
+    {
+      "id": "jenny",
+      "azure": "en-US-JennyNeural",
+      "label": "Jenny",
+      "description": "Adult, warm"
+    },
+    {
+      "id": "ava",
+      "azure": "en-US-AvaNeural",
+      "label": "Ava",
+      "description": "Adult, bright"
+    },
+    {
+      "id": "guy",
+      "azure": "en-US-GuyNeural",
+      "label": "Guy",
+      "description": "Adult, deep"
+    }
+  ],
+  "defaultVoice": "ana",
+  "letters": [
+    {
+      "letter": "a",
+      "ipa": "æ",
+      "kind": "vowel",
+      "mouth": "Open your mouth wide. Smile a little. Say: aaa.",
+      "words": [
+        {
+          "word": "ant",
+          "ipa": "æ n t",
+          "emoji": "🐜"
+        },
+        {
+          "word": "apple",
+          "ipa": "æ p _ l _",
+          "emoji": "🍎"
+        },
+        {
+          "word": "ax",
+          "ipa": "æ ks",
+          "emoji": "🪓"
+        }
+      ]
+    },
+    {
+      "letter": "b",
+      "ipa": "b",
+      "kind": "stop",
+      "mouth": "Close your lips. Then pop them open fast: b!",
+      "words": [
+        {
+          "word": "bat",
+          "ipa": "b æ t",
+          "emoji": "🦇"
+        },
+        {
+          "word": "bed",
+          "ipa": "b ɛ d",
+          "emoji": "🛏️"
+        },
+        {
+          "word": "bus",
+          "ipa": "b ʌ s",
+          "emoji": "🚌"
+        }
+      ]
+    },
+    {
+      "letter": "c",
+      "ipa": "k",
+      "kind": "stop",
+      "mouth": "Lift the back of your tongue. Then let go fast: k!",
+      "words": [
+        {
+          "word": "cat",
+          "ipa": "k æ t",
+          "emoji": "🐈"
+        },
+        {
+          "word": "cup",
+          "ipa": "k ʌ p",
+          "emoji": "🥤"
+        },
+        {
+          "word": "cow",
+          "ipa": "k aʊ _",
+          "emoji": "🐄"
+        }
+      ]
+    },
+    {
+      "letter": "d",
+      "ipa": "d",
+      "kind": "stop",
+      "mouth": "Put your tongue behind your top teeth. Then let go fast: d!",
+      "words": [
+        {
+          "word": "dog",
+          "ipa": "d ɔ g",
+          "emoji": "🐕"
+        },
+        {
+          "word": "duck",
+          "ipa": "d ʌ k _",
+          "emoji": "🦆"
+        },
+        {
+          "word": "dad",
+          "ipa": "d æ d"
+        }
+      ]
+    },
+    {
+      "letter": "e",
+      "ipa": "ɛ",
+      "kind": "vowel",
+      "mouth": "Open your mouth a little. Smile a little. Say: eh.",
+      "words": [
+        {
+          "word": "egg",
+          "ipa": "ɛ g _",
+          "emoji": "🥚"
+        },
+        {
+          "word": "elf",
+          "ipa": "ɛ l f",
+          "emoji": "🧝"
+        },
+        {
+          "word": "end",
+          "ipa": "ɛ n d"
+        }
+      ]
+    },
+    {
+      "letter": "f",
+      "ipa": "f",
+      "kind": "continuant",
+      "mouth": "Put your top teeth on your bottom lip. Blow: fff.",
+      "words": [
+        {
+          "word": "fox",
+          "ipa": "f ɑ ks",
+          "emoji": "🦊"
+        },
+        {
+          "word": "fish",
+          "ipa": "f ɪ ʃ _",
+          "emoji": "🐟"
+        },
+        {
+          "word": "fan",
+          "ipa": "f æ n",
+          "emoji": "🪭"
+        }
+      ]
+    },
+    {
+      "letter": "g",
+      "ipa": "g",
+      "kind": "stop",
+      "mouth": "Lift the back of your tongue. Then let go fast and use your voice: g!",
+      "words": [
+        {
+          "word": "goat",
+          "ipa": "g oʊ _ t",
+          "emoji": "🐐"
+        },
+        {
+          "word": "gift",
+          "ipa": "g ɪ f t",
+          "emoji": "🎁"
+        },
+        {
+          "word": "gum",
+          "ipa": "g ʌ m"
+        }
+      ]
+    },
+    {
+      "letter": "h",
+      "ipa": "h",
+      "kind": "short",
+      "mouth": "Open your mouth. Push out air, like a tired sigh: h.",
+      "words": [
+        {
+          "word": "hat",
+          "ipa": "h æ t",
+          "emoji": "🎩"
+        },
+        {
+          "word": "hen",
+          "ipa": "h ɛ n",
+          "emoji": "🐔"
+        },
+        {
+          "word": "hug",
+          "ipa": "h ʌ g",
+          "emoji": "🫂"
+        }
+      ]
+    },
+    {
+      "letter": "i",
+      "ipa": "ɪ",
+      "kind": "vowel",
+      "mouth": "Open your mouth a little. Smile a little. Say: ih.",
+      "words": [
+        {
+          "word": "in",
+          "ipa": "ɪ n"
+        },
+        {
+          "word": "it",
+          "ipa": "ɪ t"
+        },
+        {
+          "word": "igloo",
+          "ipa": "ɪ g l u _"
+        }
+      ]
+    },
+    {
+      "letter": "j",
+      "ipa": "dʒ",
+      "kind": "short",
+      "mouth": "Push your lips out a little. Then let go fast: j!",
+      "words": [
+        {
+          "word": "jam",
+          "ipa": "dʒ æ m"
+        },
+        {
+          "word": "jet",
+          "ipa": "dʒ ɛ t"
+        },
+        {
+          "word": "jug",
+          "ipa": "dʒ ʌ g"
+        }
+      ]
+    },
+    {
+      "letter": "k",
+      "ipa": "k",
+      "kind": "stop",
+      "mouth": "Lift the back of your tongue. Then let go fast: k!",
+      "words": [
+        {
+          "word": "kite",
+          "ipa": "k aɪ t _",
+          "emoji": "🪁"
+        },
+        {
+          "word": "king",
+          "ipa": "k ɪ ŋ _",
+          "emoji": "🤴"
+        },
+        {
+          "word": "kid",
+          "ipa": "k ɪ d"
+        }
+      ]
+    },
+    {
+      "letter": "l",
+      "ipa": "l",
+      "kind": "continuant",
+      "mouth": "Put the tip of your tongue behind your top teeth. Use your voice: lll.",
+      "words": [
+        {
+          "word": "lip",
+          "ipa": "l ɪ p",
+          "emoji": "👄"
+        },
+        {
+          "word": "log",
+          "ipa": "l ɔ g",
+          "emoji": "🪵"
+        },
+        {
+          "word": "leg",
+          "ipa": "l ɛ g",
+          "emoji": "🦵"
+        }
+      ]
+    },
+    {
+      "letter": "m",
+      "ipa": "m",
+      "kind": "continuant",
+      "mouth": "Close your lips. Hum: mmm.",
+      "words": [
+        {
+          "word": "mom",
+          "ipa": "m ɑ m"
+        },
+        {
+          "word": "map",
+          "ipa": "m æ p",
+          "emoji": "🗺️"
+        },
+        {
+          "word": "mud",
+          "ipa": "m ʌ d"
+        }
+      ]
+    },
+    {
+      "letter": "n",
+      "ipa": "n",
+      "kind": "continuant",
+      "mouth": "Put your tongue behind your top teeth. Hum through your nose: nnn.",
+      "words": [
+        {
+          "word": "net",
+          "ipa": "n ɛ t",
+          "emoji": "🥅"
+        },
+        {
+          "word": "nut",
+          "ipa": "n ʌ t",
+          "emoji": "🥜"
+        },
+        {
+          "word": "nap",
+          "ipa": "n æ p",
+          "emoji": "😴"
+        }
+      ]
+    },
+    {
+      "letter": "o",
+      "ipa": "ɑ",
+      "kind": "vowel",
+      "mouth": "Open your mouth wide, like at the doctor. Say: ah.",
+      "words": [
+        {
+          "word": "on",
+          "ipa": "ɑ n"
+        },
+        {
+          "word": "ox",
+          "ipa": "ɑ ks",
+          "emoji": "🐂"
+        },
+        {
+          "word": "octopus",
+          "ipa": "ɑ k t ə p ʊ s",
+          "emoji": "🐙"
+        }
+      ]
+    },
+    {
+      "letter": "p",
+      "ipa": "p",
+      "kind": "stop",
+      "mouth": "Close your lips. Then pop them open with a puff of air: p!",
+      "words": [
+        {
+          "word": "pig",
+          "ipa": "p ɪ g",
+          "emoji": "🐖"
+        },
+        {
+          "word": "pan",
+          "ipa": "p æ n",
+          "emoji": "🍳"
+        },
+        {
+          "word": "pen",
+          "ipa": "p ɛ n",
+          "emoji": "🖊️"
+        }
+      ]
+    },
+    {
+      "letter": "q",
+      "ipa": "kw",
+      "kind": "short",
+      "mouth": "Lift the back of your tongue. Then round your lips: kw!",
+      "words": [
+        {
+          "word": "queen",
+          "ipa": "k w i _ n",
+          "emoji": "👸"
+        },
+        {
+          "word": "quack",
+          "ipa": "k w æ k _",
+          "emoji": "🦆"
+        },
+        {
+          "word": "quilt",
+          "ipa": "k w ɪ l t"
+        }
+      ]
+    },
+    {
+      "letter": "r",
+      "ipa": "ɹ",
+      "kind": "continuant",
+      "mouth": "Round your lips a little. Pull your tongue back. Growl: rrr.",
+      "words": [
+        {
+          "word": "red",
+          "ipa": "ɹ ɛ d",
+          "emoji": "🔴"
+        },
+        {
+          "word": "rat",
+          "ipa": "ɹ æ t",
+          "emoji": "🐀"
+        },
+        {
+          "word": "run",
+          "ipa": "ɹ ʌ n",
+          "emoji": "🏃"
+        }
+      ]
+    },
+    {
+      "letter": "s",
+      "ipa": "s",
+      "kind": "continuant",
+      "mouth": "Smile. Put your teeth close together. Hiss like a snake: sss.",
+      "words": [
+        {
+          "word": "sun",
+          "ipa": "s ʌ n",
+          "emoji": "☀️"
+        },
+        {
+          "word": "sock",
+          "ipa": "s ɑ k _",
+          "emoji": "🧦"
+        },
+        {
+          "word": "sit",
+          "ipa": "s ɪ t"
+        }
+      ]
+    },
+    {
+      "letter": "t",
+      "ipa": "t",
+      "kind": "stop",
+      "mouth": "Put your tongue behind your top teeth. Then let go fast with a puff of air: t!",
+      "words": [
+        {
+          "word": "ten",
+          "ipa": "t ɛ n",
+          "emoji": "🔟"
+        },
+        {
+          "word": "tub",
+          "ipa": "t ʌ b",
+          "emoji": "🛁"
+        },
+        {
+          "word": "tent",
+          "ipa": "t ɛ n t",
+          "emoji": "⛺"
+        }
+      ]
+    },
+    {
+      "letter": "u",
+      "ipa": "ʌ",
+      "kind": "vowel",
+      "mouth": "Open your mouth a little. Keep it loose. Say: uh.",
+      "words": [
+        {
+          "word": "up",
+          "ipa": "ʌ p",
+          "emoji": "⬆️"
+        },
+        {
+          "word": "us",
+          "ipa": "ʌ s"
+        },
+        {
+          "word": "umbrella",
+          "ipa": "ʌ m b ɹ ɛ l _ ə",
+          "emoji": "☂️"
+        }
+      ]
+    },
+    {
+      "letter": "v",
+      "ipa": "v",
+      "kind": "continuant",
+      "mouth": "Put your top teeth on your bottom lip. Use your voice: vvv.",
+      "words": [
+        {
+          "word": "van",
+          "ipa": "v æ n",
+          "emoji": "🚐"
+        },
+        {
+          "word": "vet",
+          "ipa": "v ɛ t"
+        },
+        {
+          "word": "vest",
+          "ipa": "v ɛ s t",
+          "emoji": "🦺"
+        }
+      ]
+    },
+    {
+      "letter": "w",
+      "ipa": "w",
+      "kind": "short",
+      "mouth": "Round your lips, like a kiss. Then open them: w.",
+      "words": [
+        {
+          "word": "web",
+          "ipa": "w ɛ b",
+          "emoji": "🕸️"
+        },
+        {
+          "word": "wet",
+          "ipa": "w ɛ t"
+        },
+        {
+          "word": "wig",
+          "ipa": "w ɪ g"
+        }
+      ]
+    },
+    {
+      "letter": "x",
+      "ipa": "ks",
+      "kind": "short",
+      "mouth": "Say k, then s, very fast: ks.",
+      "words": [
+        {
+          "word": "box",
+          "ipa": "b ɑ ks",
+          "emoji": "📦"
+        },
+        {
+          "word": "fox",
+          "ipa": "f ɑ ks",
+          "emoji": "🦊"
+        },
+        {
+          "word": "six",
+          "ipa": "s ɪ ks",
+          "emoji": "6️⃣"
+        }
+      ]
+    },
+    {
+      "letter": "y",
+      "ipa": "j",
+      "kind": "short",
+      "mouth": "Smile. Lift your tongue a little. Then let go: y.",
+      "words": [
+        {
+          "word": "yes",
+          "ipa": "j ɛ s"
+        },
+        {
+          "word": "yum",
+          "ipa": "j ʌ m",
+          "emoji": "😋"
+        },
+        {
+          "word": "yak",
+          "ipa": "j æ k"
+        }
+      ]
+    },
+    {
+      "letter": "z",
+      "ipa": "z",
+      "kind": "continuant",
+      "mouth": "Smile. Put your teeth close together. Buzz like a bee: zzz.",
+      "words": [
+        {
+          "word": "zoo",
+          "ipa": "z u _"
+        },
+        {
+          "word": "zebra",
+          "ipa": "z i b ɹ ə",
+          "emoji": "🦓"
+        },
+        {
+          "word": "zip",
+          "ipa": "z ɪ p"
+        }
+      ]
+    }
+  ]
+}

@@ -1,8 +1,13 @@
 /**
- * The five skill areas the entrance exam checks, and the card styles
- * ("variants") each one can be shown in. Mastery is tracked per item (the
- * letter B, the number 7). Each variant is a different way of asking about
- * that item, and accuracy is also broken down by variant.
+ * The skill areas the app tracks, and the card styles ("variants") each one
+ * can be shown in. Mastery is tracked per item (the letter B, the number 7).
+ * Each variant is a different way of asking about that item, and accuracy is
+ * also broken down by variant.
+ *
+ * Five areas are flash-card practice. Letter sounds come from the Learn
+ * lessons instead: the child says a sound after the voice and the parent
+ * marks it. It is tracked as its own area, because knowing a letter's name
+ * and saying its sound are different skills.
  */
 
 import { SHAPES } from './shapes'
@@ -13,9 +18,21 @@ export const CATEGORIES = [
   'counting',
   'shapes',
   'sight',
+  'sounds',
 ] as const
 
 export type Category = (typeof CATEGORIES)[number]
+
+/** The areas with flash cards, in the order the setup screen shows them. */
+export const PRACTICE_CATEGORIES = [
+  'letters',
+  'numbers',
+  'counting',
+  'shapes',
+  'sight',
+] as const satisfies readonly Category[]
+
+export type PracticeCategory = (typeof PRACTICE_CATEGORIES)[number]
 
 export const VARIANTS = {
   letters: ['pair', 'upper', 'lower', 'picture'],
@@ -23,6 +40,7 @@ export const VARIANTS = {
   counting: ['scattered', 'rows'],
   shapes: ['shape'],
   sight: ['word', 'picture'],
+  sounds: ['repeat'],
 } as const satisfies Record<Category, readonly string[]>
 
 export type VariantOf<C extends Category> = (typeof VARIANTS)[C][number]
@@ -56,6 +74,11 @@ export const CATEGORY_INFO: Record<Category, CategoryInfo> = {
     label: 'Sight words',
     description: 'Dolch pre-primer and primer words',
     emoji: '📖',
+  },
+  sounds: {
+    label: 'Letter sounds',
+    description: 'Say the sound of each letter',
+    emoji: '🗣️',
   },
 }
 
@@ -108,6 +131,12 @@ export const VARIANT_INFO: {
       cue: 'Say: “Can you read this word?”',
     },
   },
+  sounds: {
+    repeat: {
+      label: 'Say it back (Learn)',
+      cue: 'Say: “Now you say it.”',
+    },
+  },
 }
 
 export function variantInfo(category: Category, variant: Variant): VariantInfo {
@@ -117,6 +146,13 @@ export function variantInfo(category: Category, variant: Variant): VariantInfo {
 
 export function isVariantOf(category: Category, variant: string): boolean {
   return (VARIANTS[category] as readonly string[]).includes(variant)
+}
+
+export function isPracticeCategory(value: unknown): value is PracticeCategory {
+  return (
+    typeof value === 'string' &&
+    (PRACTICE_CATEGORIES as readonly string[]).includes(value)
+  )
 }
 
 export function isCategory(value: unknown): value is Category {

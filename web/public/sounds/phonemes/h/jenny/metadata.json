@@ -1,0 +1,1 @@
+{"key":"phonemes/h","kind":"phonemes","text":"h","voice":"jenny","audio":"audio.mp3","mouth":"mouth.svg","durationMs":1264.75,"onsetMs":null,"firstVisemeMs":108.824,"syncOffsetMs":1,"svgTimeOffsetSec":0.4037,"visemes":[{"id":0,"offsetMs":50},{"id":12,"offsetMs":108.824},{"id":0,"offsetMs":358}],"letters":[{"char":"h","startMs":108.8,"endMs":358}],"approximate":false}
