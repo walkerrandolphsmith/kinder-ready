@@ -3,7 +3,6 @@
 import Link from 'next/link'
 
 import { CATEGORY_INFO, variantInfo } from '@/content/categories'
-import { useStore } from '@/lib/store'
 
 import type { Marked } from './PracticeSession'
 
@@ -25,8 +24,6 @@ export function SessionSummary({
   onAgain: () => void
   onDone: () => void
 }) {
-  const { data } = useStore()
-  const name = data.settings.childName.trim()
   const correct = marked.filter(m => m.result === 'correct').length
   const incorrect = marked.filter(m => m.result === 'incorrect')
   const skipped = marked.filter(m => m.result === 'skipped').length
@@ -42,7 +39,6 @@ export function SessionSummary({
       </p>
       <h1 className="text-4xl font-bold">
         {cheer(correct, answered)}
-        {name ? ` ${name}!` : ''}
       </h1>
       <p className="text-2xl" data-test="summary-score">
         <strong>{correct}</strong> correct out of {answered}

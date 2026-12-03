@@ -66,7 +66,6 @@ export function ProgressView() {
     () => sessionTrend(data.sessions, data.attempts),
     [data.sessions, data.attempts],
   )
-  const name = data.settings.childName.trim()
 
   if (loaded && data.attempts.length === 0)
     return (
@@ -89,9 +88,7 @@ export function ProgressView() {
       data-test="progress"
       data-loaded={loaded}
     >
-      <h1 className="text-3xl font-bold">
-        {name ? `${name}’s progress` : 'Progress'}
-      </h1>
+      <h1 className="text-3xl font-bold">Progress</h1>
 
       <section
         aria-labelledby="overview-heading"

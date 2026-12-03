@@ -8,7 +8,7 @@ import {
   parseImport,
   serializeExport,
 } from '@/lib/storage'
-import { replaceData, resetAll, updateSettings, useStore } from '@/lib/store'
+import { replaceData, resetAll, useStore } from '@/lib/store'
 
 type Message = { kind: 'ok' | 'error'; text: string } | null
 
@@ -69,24 +69,6 @@ export function SettingsView() {
         </p>
       ) : null}
 
-      <section className={sectionClass} aria-labelledby="name-heading">
-        <h2 id="name-heading" className="text-xl font-bold">
-          Child’s name (optional)
-        </h2>
-        <p className="text-base text-muted">
-          Used only for friendly messages. It stays on this device.
-        </p>
-        <input
-          type="text"
-          value={data.settings.childName}
-          maxLength={40}
-          autoComplete="off"
-          onChange={e => updateSettings({ childName: e.target.value })}
-          className="min-h-12 max-w-sm rounded-2xl border-2 border-gray-300 px-4 text-lg"
-          aria-labelledby="name-heading"
-          data-test="child-name"
-        />
-      </section>
 
       <section className={sectionClass} aria-labelledby="data-heading">
         <h2 id="data-heading" className="text-xl font-bold">
@@ -96,6 +78,11 @@ export function SettingsView() {
           Progress is saved only in this browser ({data.attempts.length}{' '}
           answers, {data.sessions.length} sessions). Export it to keep a copy or
           move it to another device, then import the file there.
+        </p>
+        <p className="text-base text-muted">
+          On iPad and iPhone, a home-screen app keeps its own storage, separate
+          from Safari, so pick one or use Export and Import to move progress
+          between them.
         </p>
         <div className="flex flex-wrap gap-3">
           <button

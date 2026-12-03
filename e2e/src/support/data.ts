@@ -41,7 +41,6 @@ export function savedData(
       },
     ],
     settings: {
-      childName: '',
       sessionLength: 10,
       flow: 'categories',
       categories: ['letters'],

@@ -93,12 +93,11 @@ export function SetupScreen({ onStart }: { onStart: (pool: Pool) => void }) {
 
   const styleCategories =
     settings.flow === 'categories' ? settings.categories : CATEGORIES
-  const name = settings.childName.trim()
 
   return (
     <div className="flex flex-col gap-8" data-test="setup" data-loaded={loaded}>
       <h1 className="text-3xl font-bold sm:text-4xl">
-        Ready to practice{name ? `, ${name}` : ''}?
+        Ready to practice?
       </h1>
 
       <section aria-labelledby="flow-heading" className="flex flex-col gap-3">

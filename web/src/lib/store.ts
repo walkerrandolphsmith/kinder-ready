@@ -14,6 +14,7 @@ import {
   type SessionRecord,
   type Settings,
   type StorageLike,
+  STORAGE_KEY,
 } from './storage'
 
 /**
@@ -46,10 +47,7 @@ function emit() {
   for (const listener of listeners) listener()
 }
 
-function init() {
-  if (initialized) return
-  initialized = true
-  storage = getBrowserStorage()
+function load() {
   const result = loadData(storage)
   state = {
     data: result.data,
@@ -59,6 +57,16 @@ function init() {
     saveError: result.status === 'unavailable' ? 'unavailable' : null,
   }
   emit()
+}
+
+function init() {
+  if (initialized) return
+  initialized = true
+  storage = getBrowserStorage()
+  load()
+  window.addEventListener('storage', event => {
+    if (event.key === STORAGE_KEY || event.key === null) load()
+  })
 }
 
 function subscribe(listener: () => void) {

@@ -72,6 +72,7 @@ Everything is saved under one localStorage key, `kinder-ready`, as versioned JSO
 - **Unreadable data**: the app copies it to a `kinder-ready:backup:<time>` key and starts fresh.
 - **No localStorage, or storage full**: the app keeps working in memory and shows a warning.
 - **Settings page**: Export downloads a JSON file. Import reads it back on any device. Reset erases everything after a confirmation.
+- **iPad and iPhone**: a home-screen app keeps its own storage, separate from Safari, so pick one and use Export/Import to move progress between them.
 
 ## Workspaces
 

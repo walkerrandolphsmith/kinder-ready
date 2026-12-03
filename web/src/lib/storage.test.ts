@@ -60,7 +60,6 @@ function sampleData(): AppData {
       length: 10,
     },
   ]
-  data.settings.childName = 'Sam'
   data.settings.variants.letters = ['upper', 'lower']
   return data
 }

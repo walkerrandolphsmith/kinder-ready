@@ -53,8 +53,6 @@ export type SessionRecord = {
 export const SESSION_LENGTHS = [10, 20, 30] as const
 
 export type Settings = {
-  /** Optional, used only in friendly messages. Never leaves the device. */
-  childName: string
   sessionLength: number
   flow: FlowKind
   categories: Category[]
@@ -70,7 +68,6 @@ export type AppData = {
 
 export function defaultSettings(): Settings {
   return {
-    childName: '',
     sessionLength: 10,
     flow: 'categories',
     categories: ['letters'],
@@ -200,10 +197,6 @@ function normalizeSettings(value: unknown): Settings {
     ? value.categories.filter(isCategory)
     : defaults.categories
   return {
-    childName:
-      typeof value.childName === 'string'
-        ? value.childName.slice(0, 40)
-        : defaults.childName,
     sessionLength:
       typeof value.sessionLength === 'number' &&
       (SESSION_LENGTHS as readonly number[]).includes(value.sessionLength)
